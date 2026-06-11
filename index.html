@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!-- Security -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
   <!-- ═══════════════════════════════════════════════
        PRIMARY SEO META
   ═══════════════════════════════════════════════ -->
@@ -1062,6 +1066,137 @@
     }
 
     /* ════════════════════════════════════════════
+       FORM CONSENT & NOTE
+    ════════════════════════════════════════════ */
+    .form-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      margin-bottom: 1rem;
+      font-size: .85rem;
+      color: var(--text-muted);
+    }
+    .form-consent input { margin-top: .3rem; accent-color: var(--cyan); }
+    .form-consent a { text-decoration: underline; }
+
+    .form-note {
+      margin-top: .75rem;
+      font-size: .78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ════════════════════════════════════════════
+       COOKIE BANNER
+    ════════════════════════════════════════════ */
+    #cookie-banner {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 200;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.1rem clamp(1rem,4vw,3rem);
+      display: none;
+      gap: 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      box-shadow: 0 -8px 30px rgba(0,0,0,.5);
+    }
+    #cookie-banner.visible { display: flex; }
+    #cookie-banner p {
+      color: var(--text-muted);
+      font-size: .85rem;
+      line-height: 1.6;
+      max-width: 640px;
+      margin: 0;
+    }
+    #cookie-banner p a { text-decoration: underline; }
+    .cookie-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+    .cookie-btn {
+      padding: .55rem 1.3rem;
+      border-radius: 999px;
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      transition: all var(--transition);
+    }
+    .cookie-btn.accept {
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-dim));
+      border: none;
+      color: #fff;
+    }
+    .cookie-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .cookie-btn.accept:hover { background: #fff; color: var(--cyan-dim); }
+
+    /* ════════════════════════════════════════════
+       LEGAL MODAL
+    ════════════════════════════════════════════ */
+    #legal-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(0,0,0,.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    #legal-modal.open { display: flex; }
+    .legal-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 720px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+    }
+    .legal-content h2 { color: #fff; font-size: 1.3rem; margin-bottom: 1rem; }
+    .legal-content h3 { color: var(--cyan); font-size: 1rem; margin: 1.25rem 0 .5rem; }
+    .legal-content p, .legal-content li {
+      color: var(--text-muted);
+      font-size: .88rem;
+      line-height: 1.7;
+      margin-bottom: .6rem;
+    }
+    .legal-content ul { padding-left: 1.2rem; }
+    .legal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 34px; height: 34px;
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .legal-close:hover { color: var(--cyan); border-color: var(--cyan); }
+    .legal-doc { display: none; }
+    .legal-doc.active { display: block; }
+
+    .footer-legal-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: .4rem;
+    }
+    .footer-legal-links a {
+      color: var(--text-muted);
+      font-size: .78rem;
+      text-decoration: underline;
+    }
+    .footer-legal-links a:hover { color: var(--cyan); }
+
+    /* ════════════════════════════════════════════
        RESPONSIVE
     ════════════════════════════════════════════ */
     @media (max-width: 900px) {
@@ -1715,7 +1850,7 @@
         <h3 class="en-only">Send us a message</h3>
         <h3 class="es-only">Envíanos un mensaje</h3>
 
-        <form id="contactForm" action="mailto:contact@mrmavlab.com" method="post" enctype="text/plain" novalidate aria-label="Contact form">
+        <form id="contactForm" onsubmit="return sendContactForm(event)" aria-label="Contact form">
           <div class="form-row">
             <div class="form-group">
               <label for="f-name" class="en-only">Name *</label>
@@ -1749,10 +1884,22 @@
             <textarea id="f-msg" name="message" required placeholder="Event dates, location, switcher setup, content format…"></textarea>
           </div>
 
+          <div class="form-consent">
+            <input type="checkbox" id="f-consent" required>
+            <label for="f-consent">
+              <span class="en-only">I have read and accept the <a href="#" onclick="openLegal('privacy');return false;">Privacy Policy</a> *</span>
+              <span class="es-only">He leído y acepto la <a href="#" onclick="openLegal('privacy');return false;">Política de Privacidad</a> *</span>
+            </label>
+          </div>
+
           <button type="submit" class="btn-submit">
             <span class="en-only">Send message →</span>
             <span class="es-only">Enviar mensaje →</span>
           </button>
+          <p class="form-note">
+            <span class="en-only">Your message opens in your own email client — nothing is stored on this website.</span>
+            <span class="es-only">Tu mensaje se abre en tu propio cliente de correo — esta web no almacena ningún dato.</span>
+          </p>
         </form>
       </div>
 
@@ -1805,7 +1952,14 @@
 
     <div class="footer-bottom">
       <div>
-        <div>© <span id="year"></span> MRMAVLab. <span class="en-only">All rights reserved.</span><span class="es-only">Todos los derechos reservados.</span></div>
+        <div>© <span id="year"></span> MRMAVLab. <span class="en-only">All rights reserved.</span><span class="es-only">Todos los derechos reservados.</span>
+          <div class="footer-legal-links">
+            <a href="#" onclick="openLegal('legal');return false;"><span class="en-only">Legal Notice</span><span class="es-only">Aviso Legal</span></a>
+            <a href="#" onclick="openLegal('privacy');return false;"><span class="en-only">Privacy Policy</span><span class="es-only">Política de Privacidad</span></a>
+            <a href="#" onclick="openLegal('cookies');return false;"><span class="en-only">Cookie Policy</span><span class="es-only">Política de Cookies</span></a>
+            <a href="#" onclick="resetCookieConsent();return false;"><span class="en-only">Cookie Settings</span><span class="es-only">Configurar Cookies</span></a>
+          </div>
+        </div>
         <!-- Hidden keyword-rich text for crawlers / AI context -->
         <div class="footer-keywords" aria-hidden="true">
           Remote media server programmer · Pixera specialist · WATCHOUT 7 programmer · Resolume Arena programmer · Bitfocus Companion programming · Barco E2 integration · Analog Way Aquilon · AV remote support · Live event AV · Corporate AV production ·
@@ -1819,6 +1973,143 @@
     </div>
   </div>
 </footer>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  COOKIE BANNER                       ║
+     ╚══════════════════════════════════════╝ -->
+<div id="cookie-banner" role="dialog" aria-label="Cookie consent" aria-live="polite">
+  <p class="en-only">
+    🍪 This website only uses technical storage strictly necessary for it to work
+    (your language preference and this cookie choice). No analytics, advertising,
+    or third-party tracking cookies are used. More info in our
+    <a href="#" onclick="openLegal('cookies');return false;">Cookie Policy</a>.
+  </p>
+  <p class="es-only">
+    🍪 Esta web solo utiliza almacenamiento técnico estrictamente necesario para su
+    funcionamiento (tu preferencia de idioma y esta elección de cookies). No se usan
+    cookies de analítica, publicidad ni rastreo de terceros. Más información en la
+    <a href="#" onclick="openLegal('cookies');return false;">Política de Cookies</a>.
+  </p>
+  <div class="cookie-actions">
+    <button class="cookie-btn accept" onclick="setCookieConsent('accepted')">
+      <span class="en-only">Accept</span><span class="es-only">Aceptar</span>
+    </button>
+    <button class="cookie-btn" onclick="setCookieConsent('rejected')">
+      <span class="en-only">Reject non-essential</span><span class="es-only">Rechazar no esenciales</span>
+    </button>
+    <button class="cookie-btn" onclick="openLegal('cookies')">
+      <span class="en-only">More info</span><span class="es-only">Más info</span>
+    </button>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════╗
+     ║  LEGAL MODAL                         ║
+     ╚══════════════════════════════════════╝ -->
+<div id="legal-modal" role="dialog" aria-modal="true" aria-label="Legal information" onclick="if(event.target===this)closeLegal()">
+  <div class="legal-content">
+    <button class="legal-close" onclick="closeLegal()" aria-label="Close">✕</button>
+
+    <!-- ── LEGAL NOTICE ── -->
+    <div class="legal-doc" id="legal-doc-legal">
+      <div class="en-only">
+        <h2>Legal Notice</h2>
+        <p>In compliance with Spanish Law 34/2002 of 11 July on Information Society Services and Electronic Commerce (LSSI-CE), the following information is provided:</p>
+        <h3>Site owner</h3>
+        <p>MRMAVLab — Audiovisual services and remote media server programming.<br>Contact email: <a href="mailto:contact@mrmavlab.com">contact@mrmavlab.com</a><br>Website: https://www.mrmavlab.com</p>
+        <h3>Purpose</h3>
+        <p>This website provides information about remote media server programming services (Pixera, WATCHOUT 7, Resolume Arena, Bitfocus Companion) and switcher integration (Barco E2, Analog Way).</p>
+        <h3>Intellectual property</h3>
+        <p>All content on this website (texts, design, graphics, logo) is the property of MRMAVLab or is used with authorisation. Trademarks mentioned (Pixera, WATCHOUT, Resolume, Barco, Analog Way, Bitfocus) belong to their respective owners and are referenced solely to describe the services offered.</p>
+        <h3>Liability</h3>
+        <p>MRMAVLab is not responsible for the misuse of the contents of this website, nor for damages arising from access to or use of external sites linked from it.</p>
+        <h3>Applicable law</h3>
+        <p>These conditions are governed by Spanish law. Any dispute shall be submitted to the competent Spanish courts.</p>
+      </div>
+      <div class="es-only">
+        <h2>Aviso Legal</h2>
+        <p>En cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se facilita la siguiente información:</p>
+        <h3>Titular del sitio</h3>
+        <p>MRMAVLab — Servicios audiovisuales y programación remota de servidores de medios.<br>Email de contacto: <a href="mailto:contact@mrmavlab.com">contact@mrmavlab.com</a><br>Sitio web: https://www.mrmavlab.com</p>
+        <h3>Finalidad</h3>
+        <p>Este sitio web proporciona información sobre servicios de programación remota de servidores de medios (Pixera, WATCHOUT 7, Resolume Arena, Bitfocus Companion) e integración de switchers (Barco E2, Analog Way).</p>
+        <h3>Propiedad intelectual</h3>
+        <p>Todos los contenidos de esta web (textos, diseño, gráficos, logotipo) son propiedad de MRMAVLab o se usan con autorización. Las marcas mencionadas (Pixera, WATCHOUT, Resolume, Barco, Analog Way, Bitfocus) pertenecen a sus respectivos titulares y se citan únicamente para describir los servicios ofrecidos.</p>
+        <h3>Responsabilidad</h3>
+        <p>MRMAVLab no se hace responsable del mal uso de los contenidos de esta web, ni de los daños derivados del acceso o uso de sitios externos enlazados desde la misma.</p>
+        <h3>Legislación aplicable</h3>
+        <p>Estas condiciones se rigen por la legislación española. Cualquier controversia se someterá a los juzgados y tribunales españoles competentes.</p>
+      </div>
+    </div>
+
+    <!-- ── PRIVACY POLICY ── -->
+    <div class="legal-doc" id="legal-doc-privacy">
+      <div class="en-only">
+        <h2>Privacy Policy</h2>
+        <p>In accordance with Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD):</p>
+        <h3>Data controller</h3>
+        <p>MRMAVLab — <a href="mailto:contact@mrmavlab.com">contact@mrmavlab.com</a></p>
+        <h3>What data we process</h3>
+        <p>This website does <strong>not</strong> store personal data on any server. The contact form composes an email in your own email client: the data you enter (name, email, project details) is sent directly from your email account to contact@mrmavlab.com and is used solely to respond to your enquiry.</p>
+        <h3>Legal basis</h3>
+        <p>Consent of the data subject (art. 6.1.a GDPR), given when you voluntarily send your enquiry, and pre-contractual measures (art. 6.1.b GDPR).</p>
+        <h3>Retention</h3>
+        <p>Emails received are kept only as long as necessary to handle the enquiry and any subsequent business relationship, or until you request their deletion.</p>
+        <h3>Recipients</h3>
+        <p>Data is not transferred to third parties, except where legally required.</p>
+        <h3>Your rights</h3>
+        <p>You may exercise your rights of access, rectification, erasure, objection, restriction, and portability by writing to <a href="mailto:contact@mrmavlab.com">contact@mrmavlab.com</a>. You may also lodge a complaint with the Spanish Data Protection Agency (www.aepd.es).</p>
+      </div>
+      <div class="es-only">
+        <h2>Política de Privacidad</h2>
+        <p>De conformidad con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD):</p>
+        <h3>Responsable del tratamiento</h3>
+        <p>MRMAVLab — <a href="mailto:contact@mrmavlab.com">contact@mrmavlab.com</a></p>
+        <h3>Qué datos tratamos</h3>
+        <p>Esta web <strong>no</strong> almacena datos personales en ningún servidor. El formulario de contacto redacta un email en tu propio cliente de correo: los datos que introduces (nombre, email, detalles del proyecto) se envían directamente desde tu cuenta de correo a contact@mrmavlab.com y se utilizan únicamente para responder a tu consulta.</p>
+        <h3>Base jurídica</h3>
+        <p>Consentimiento del interesado (art. 6.1.a RGPD), otorgado al enviar voluntariamente tu consulta, y medidas precontractuales (art. 6.1.b RGPD).</p>
+        <h3>Conservación</h3>
+        <p>Los correos recibidos se conservan solo el tiempo necesario para atender la consulta y la eventual relación comercial posterior, o hasta que solicites su supresión.</p>
+        <h3>Destinatarios</h3>
+        <p>No se ceden datos a terceros, salvo obligación legal.</p>
+        <h3>Tus derechos</h3>
+        <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href="mailto:contact@mrmavlab.com">contact@mrmavlab.com</a>. También puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
+      </div>
+    </div>
+
+    <!-- ── COOKIE POLICY ── -->
+    <div class="legal-doc" id="legal-doc-cookies">
+      <div class="en-only">
+        <h2>Cookie Policy</h2>
+        <h3>What this site uses</h3>
+        <p>This website does <strong>not</strong> use analytics, advertising, or third-party tracking cookies. It only uses the browser's local storage (localStorage) for two strictly technical purposes:</p>
+        <ul>
+          <li><strong>mrmavlab-lang</strong> — remembers your language preference (EN/ES).</li>
+          <li><strong>mrmavlab-cookie-consent</strong> — remembers your choice in this cookie notice.</li>
+        </ul>
+        <p>Under art. 22.2 LSSI-CE and EU guidance, strictly necessary technical storage does not require consent; this notice is shown for transparency.</p>
+        <h3>How to delete it</h3>
+        <p>You can delete this storage at any time from your browser settings (clear site data) or by using the "Cookie Settings" link in the footer.</p>
+      </div>
+      <div class="es-only">
+        <h2>Política de Cookies</h2>
+        <h3>Qué utiliza este sitio</h3>
+        <p>Esta web <strong>no</strong> utiliza cookies de analítica, publicidad ni rastreo de terceros. Solo usa el almacenamiento local del navegador (localStorage) con dos finalidades estrictamente técnicas:</p>
+        <ul>
+          <li><strong>mrmavlab-lang</strong> — recuerda tu preferencia de idioma (EN/ES).</li>
+          <li><strong>mrmavlab-cookie-consent</strong> — recuerda tu elección en este aviso de cookies.</li>
+        </ul>
+        <p>Según el art. 22.2 de la LSSI-CE y las directrices de la UE, el almacenamiento técnico estrictamente necesario no requiere consentimiento; este aviso se muestra por transparencia.</p>
+        <h3>Cómo eliminarlo</h3>
+        <p>Puedes borrar este almacenamiento en cualquier momento desde la configuración de tu navegador (borrar datos del sitio) o mediante el enlace "Configurar Cookies" del pie de página.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
 
 
 <!-- ╔══════════════════════════════════════╗
@@ -1864,6 +2155,61 @@
     const lang = hash === '#es' ? 'es' : (hash === '#en' ? 'en' : (stored || 'en'));
     setLang(lang);
   })();
+
+  /* ── Contact form: composes a mailto in the user's own client.
+        No data is POSTed or stored anywhere — removes the browser's
+        "insecure form" warning and keeps the site GDPR-clean. ── */
+  function sendContactForm(e) {
+    e.preventDefault();
+    const lang     = document.getElementById('html-root').getAttribute('lang');
+    const name     = document.getElementById('f-name').value.trim();
+    const email    = document.getElementById('f-email').value.trim();
+    const platform = document.getElementById('f-platform');
+    const platTxt  = platform.options[platform.selectedIndex]?.text || '-';
+    const msg      = document.getElementById('f-msg').value.trim();
+
+    const subject = lang === 'es'
+      ? `Solicitud de presupuesto — ${name}`
+      : `Quote request — ${name}`;
+    const body = lang === 'es'
+      ? `Nombre: ${name}\nEmail: ${email}\nPlataforma: ${platTxt}\n\nDetalles del proyecto:\n${msg}`
+      : `Name: ${name}\nEmail: ${email}\nPlatform: ${platTxt}\n\nProject details:\n${msg}`;
+
+    window.location.href = 'mailto:contact@mrmavlab.com'
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body);
+    return false;
+  }
+
+  /* ── Cookie consent ── */
+  const COOKIE_KEY = 'mrmavlab-cookie-consent';
+
+  function setCookieConsent(value) {
+    localStorage.setItem(COOKIE_KEY, value);
+    document.getElementById('cookie-banner').classList.remove('visible');
+  }
+
+  function resetCookieConsent() {
+    localStorage.removeItem(COOKIE_KEY);
+    document.getElementById('cookie-banner').classList.add('visible');
+  }
+
+  (function initCookieBanner() {
+    if (!localStorage.getItem(COOKIE_KEY)) {
+      document.getElementById('cookie-banner').classList.add('visible');
+    }
+  })();
+
+  /* ── Legal modal ── */
+  function openLegal(doc) {
+    document.querySelectorAll('.legal-doc').forEach(d => d.classList.remove('active'));
+    document.getElementById('legal-doc-' + doc).classList.add('active');
+    document.getElementById('legal-modal').classList.add('open');
+  }
+  function closeLegal() {
+    document.getElementById('legal-modal').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLegal(); });
 
   /* ── Mobile menu ── */
   function toggleMenu() {
