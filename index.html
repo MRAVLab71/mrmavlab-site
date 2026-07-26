@@ -210,168 +210,160 @@
   }
   </script>
 
+
+  <!-- Fonts: self-hosted (GDPR-friendly, no third-party requests). Licenses in assets/fonts/ -->
+
+  <!-- Brand favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-white-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-white-16.png">
+  <link rel="apple-touch-icon" href="assets/avatar-512-black.png">
+
   <style>
-    /* ════════════════════════════════════════════
-       DESIGN TOKENS
-    ════════════════════════════════════════════ */
-    :root {
-      --bg:         #0b0b0d;
-      --bg2:        #121214;
-      --surface:    #18181b;
-      --surface2:   #1f1f23;
-      --border:     rgba(255,255,255,.10);
-      --cyan:       #e63946;       /* primary red accent */
-      --cyan-dim:   #b32230;
-      --cyan-glow:  rgba(230,57,70,.14);
-      --gold:       #d8d8d8;       /* light gray secondary accent */
-      --text:       #f2f2f2;
-      --text-muted: #a3a3a8;
-      --radius:     12px;
-      --radius-lg:  20px;
-      --transition: .25s ease;
-      --max-w:      1100px;
+    /* ════════ FONTS — self-hosted ════════ */
+    @font-face {
+      font-family: 'Inter';
+      src: url('assets/fonts/Inter-Variable.ttf') format('truetype-variations');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono';
+      src: url('assets/fonts/IBMPlexMono-Regular.ttf') format('truetype');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono';
+      src: url('assets/fonts/IBMPlexMono-Medium.ttf') format('truetype');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono';
+      src: url('assets/fonts/IBMPlexMono-SemiBold.ttf') format('truetype');
+      font-weight: 600; font-style: normal; font-display: swap;
     }
 
-    /* ════════════════════════════════════════════
-       RESET & BASE
-    ════════════════════════════════════════════ */
+    /* ════════ DESIGN TOKENS — MRMAVLab Brand Kit v1.0 ════════ */
+    :root {
+      --bg:        #090A0C;   /* MRM Black */
+      --bg2:       #0C0D10;
+      --panel:     #101114;
+      --border:    rgba(255,255,255,.09);
+      --border2:   rgba(255,255,255,.12);
+      --text:      #F4F5F6;   /* MRM White */
+      --text-soft: #A2A7B0;
+      --muted:     #8A9099;   /* Technical Grey */
+      --faint:     #6A6F78;
+      --red:       #FF3038;   /* MRM Signal Red */
+      --red-hover: #FF5A60;
+      --red-dim:   rgba(255,48,56,.28);
+      --red-glow:  rgba(255,48,56,.10);
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --max-w: 1280px;
+      --transition: .22s ease;
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      font-family: var(--sans);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
       font-size: 16px;
+      line-height: 1.6;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--red); text-decoration: none; transition: color var(--transition); }
+    a:hover { color: var(--red-hover); }
+    img { max-width: 100%; display: block; }
+    ::selection { background: var(--red); color: var(--text); }
+
+    [lang="es"] .en-only, [lang="en"] .es-only { display: none !important; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 40px; }
+    section { border-bottom: 1px solid var(--border); }
+    .section-pad { padding: clamp(4.5rem, 9vw, 7rem) 0; }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .14em;
+      color: var(--faint);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+      line-height: 1.04;
+      font-weight: 600;
+      letter-spacing: -.03em;
+      color: var(--text);
+      text-wrap: balance;
     }
 
-    a { color: var(--cyan); text-decoration: none; transition: color var(--transition); }
-    a:hover { color: #fff; }
-
-    img { max-width: 100%; display: block; }
-
-    /* ════════════════════════════════════════════
-       LANGUAGE HIDDEN
-    ════════════════════════════════════════════ */
-    [lang="es"] .en-only,
-    [lang="en"] .es-only { display: none !important; }
-
-    /* ════════════════════════════════════════════
-       NAVBAR
-    ════════════════════════════════════════════ */
+    /* ════════ NAVBAR ════════ */
     #navbar {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
+      height: 72px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: clamp(1rem, 2.5vw, 2.5rem);
-      padding: 0 clamp(1rem, 4vw, 3rem);
-      height: 64px;
-      background: rgba(11,11,13,.85);
+      padding: 0 clamp(1rem, 3vw, 2.5rem);
+      background: rgba(9,10,12,.82);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       transition: background var(--transition);
     }
+    .nav-logo { display: flex; align-items: center; gap: 12px; color: var(--text); flex-shrink: 0; }
+    .nav-logo:hover { color: var(--text); }
+    .nav-logo img { height: 30px; width: auto; }
+    .wordmark { font-size: 1.18rem; letter-spacing: -.025em; font-weight: 600; }
+    .wordmark .lt { font-weight: 300; }
 
-    .nav-logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -.5px;
-      color: #fff;
-      flex-shrink: 0;
-    }
-    .nav-logo span { color: var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.75rem); list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .875rem; font-weight: 500; white-space: nowrap; }
+    .nav-links a:hover { color: var(--text); }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: clamp(1rem, 2vw, 2rem);
-      list-style: none;
-    }
-    .nav-links a {
-      color: var(--text-muted);
-      font-size: .9rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      white-space: nowrap;
-    }
-    .nav-links a:hover { color: var(--cyan); }
+    .nav-right { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: .75rem;
-    }
-
-    /* Language toggle */
-    .lang-toggle {
-      display: flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-    }
+    .lang-toggle { display: flex; gap: 2px; border: 1px solid rgba(255,255,255,.14); padding: 2px; }
     .lang-btn {
-      padding: .3rem .75rem;
-      font-size: .8rem;
-      font-weight: 700;
-      letter-spacing: .05em;
+      padding: 5px 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
       cursor: pointer;
       border: none;
       background: transparent;
-      color: var(--text-muted);
+      color: var(--muted);
       transition: all var(--transition);
     }
-    .lang-btn.active {
-      background: var(--cyan);
-      color: #fff;
-    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active { background: var(--red); color: var(--text); font-weight: 600; }
 
-    /* CTA nav */
     .btn-nav {
-      padding: .45rem 1.1rem;
-      background: linear-gradient(135deg, var(--cyan), var(--cyan-dim));
-      color: #fff;
-      border-radius: 999px;
-      font-size: .85rem;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      transition: background var(--transition), transform var(--transition);
-      white-space: nowrap;
-    }
-    .btn-nav:hover { background: #fff; color: var(--cyan-dim); transform: translateY(-1px); }
-
-    /* Hamburger */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 4px;
-    }
-    .hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
+      padding: 10px 18px;
       background: var(--text);
-      border-radius: 2px;
+      color: var(--bg);
+      font-size: .82rem;
+      font-weight: 600;
+      white-space: nowrap;
       transition: all var(--transition);
     }
+    .btn-nav:hover { background: var(--red); color: var(--text); }
 
-    /* Mobile nav */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); transition: all var(--transition); }
+
     .mobile-menu {
       display: none;
       position: fixed;
-      top: 64px; left: 0; right: 0;
+      top: 72px; left: 0; right: 0;
       background: var(--bg2);
       border-bottom: 1px solid var(--border);
       padding: 1.5rem;
@@ -380,722 +372,402 @@
       gap: 1.25rem;
     }
     .mobile-menu.open { display: flex; }
-    .mobile-menu a {
-      color: var(--text);
-      font-size: 1.1rem;
-      font-weight: 500;
-    }
-    .mobile-menu a:hover { color: var(--cyan); }
+    .mobile-menu a { color: var(--text); font-size: 1.05rem; font-weight: 500; }
+    .mobile-menu a:hover { color: var(--red); }
 
-    /* ════════════════════════════════════════════
-       HERO
-    ════════════════════════════════════════════ */
+    /* ════════ HERO ════════ */
     #hero {
       position: relative;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 120px clamp(1rem,5vw,3rem) 80px;
+      padding: calc(72px + clamp(3rem, 7vw, 6.5rem)) 0 0;
       overflow: hidden;
     }
-
-    /* Animated grid background */
     .hero-grid {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background-image:
-        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-      background-size: 60px 60px;
-      animation: gridScroll 20s linear infinite;
+        linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
     }
-    @keyframes gridScroll {
-      0%   { background-position: 0 0; }
-      100% { background-position: 0 60px; }
-    }
-
-    /* Radial glow */
     .hero-glow {
       position: absolute;
-      top: -200px; left: 50%;
+      top: -260px; left: 50%;
       transform: translateX(-50%);
-      width: 900px;
-      height: 900px;
-      background: radial-gradient(ellipse, rgba(230,57,70,.14) 0%, transparent 65%);
+      width: 920px; height: 920px;
+      background: radial-gradient(ellipse, var(--red-glow) 0%, transparent 65%);
       pointer-events: none;
     }
-
-    /* Floating orbs */
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(60px);
-      animation: float 8s ease-in-out infinite;
-      pointer-events: none;
-      opacity: .5;
-    }
-    .orb-1 { width:300px; height:300px; background:rgba(230,57,70,.12); top:10%; right:10%; animation-delay:0s; }
-    .orb-2 { width:200px; height:200px; background:rgba(216,216,216,.06); bottom:20%; left:8%; animation-delay:-3s; }
-    .orb-3 { width:150px; height:150px; background:rgba(230,57,70,.08); top:50%; right:30%; animation-delay:-6s; }
-    @keyframes float {
-      0%,100% { transform: translateY(0) scale(1); }
-      50%      { transform: translateY(-30px) scale(1.05); }
-    }
-
     .hero-content {
       position: relative;
       z-index: 2;
       max-width: var(--max-w);
       margin: 0 auto;
-      width: 100%;
+      padding: 0 40px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
+      grid-template-columns: 1.02fr .98fr;
+      gap: clamp(2.5rem, 5vw, 4.5rem);
       align-items: center;
     }
-
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: .5rem;
-      background: rgba(230,57,70,.12);
-      border: 1px solid rgba(230,57,70,.3);
-      border-radius: 999px;
-      padding: .35rem 1rem;
-      font-size: .8rem;
-      font-weight: 600;
-      letter-spacing: .05em;
-      color: var(--cyan);
-      margin-bottom: 1.5rem;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .14em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 28px;
     }
-    .hero-badge::before { content: "●"; font-size: .5rem; animation: pulse 2s ease-in-out infinite; }
-    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
+    .hero-badge::before {
+      content: "";
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      animation: blink 2.4s infinite;
+    }
+    @keyframes blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .25; } }
 
     .hero-title {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      font-weight: 900;
-      line-height: 1.1;
-      letter-spacing: -.03em;
-      margin-bottom: 1.5rem;
+      font-size: clamp(2.4rem, 4.7vw, 4.25rem);
+      line-height: .98;
+      font-weight: 700;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+      margin: 0;
     }
-    .hero-title .line1 { display: block; color: #fff; }
-    .hero-title .line2 { display: block; color: var(--cyan); }
-    .hero-title .line3 { display: block; color: var(--text-muted); font-size: .65em; font-weight: 500; letter-spacing: .02em; margin-top: .5rem; }
-
     .hero-desc {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      line-height: 1.75;
-      margin-bottom: 2.5rem;
-      max-width: 480px;
+      margin: 28px 0 0;
+      font-size: clamp(1rem, 1.3vw, 1.125rem);
+      line-height: 1.6;
+      color: var(--text-soft);
+      max-width: 520px;
+      text-wrap: pretty;
     }
-
-    .hero-ctas {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 2.5rem;
-    }
-
+    .hero-ctas { display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap; }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      padding: .85rem 2rem;
-      background: linear-gradient(135deg, var(--cyan), var(--cyan-dim));
-      color: #fff;
-      font-weight: 700;
-      font-size: 1rem;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-    .btn-primary:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(230,57,70,.35); color: var(--cyan-dim); }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      padding: .85rem 2rem;
-      background: transparent;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 1rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
-
-    .hero-trust {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .75rem;
-    }
-    .trust-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: .4rem .9rem;
-      font-size: .8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-    .trust-pill strong { color: var(--cyan); }
-
-    /* Hero visual (SVG) */
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .server-card {
-      position: relative;
-      width: 100%;
-      max-width: 440px;
-    }
-    .server-card svg {
-      width: 100%;
-      height: auto;
-      filter: drop-shadow(0 0 40px rgba(230,57,70,.25));
-    }
-
-    /* ════════════════════════════════════════════
-       SECTION COMMON
-    ════════════════════════════════════════════ */
-    section {
-      padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 5vw, 3rem);
-    }
-
-    .container {
-      max-width: var(--max-w);
-      margin: 0 auto;
-    }
-
-    .section-label {
       display: inline-block;
-      color: var(--cyan);
-      font-size: .8rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      margin-bottom: .75rem;
+      background: var(--red);
+      color: var(--text);
+      padding: 16px 26px;
+      font-size: .94rem;
+      font-weight: 600;
+      transition: background var(--transition);
     }
-
-    .section-title {
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-      font-weight: 800;
-      letter-spacing: -.03em;
-      color: #fff;
-      margin-bottom: 1rem;
+    .btn-primary:hover { background: var(--red-hover); color: var(--text); }
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,.2);
+      color: var(--text);
+      padding: 16px 26px;
+      font-size: .94rem;
+      font-weight: 500;
+      transition: border-color var(--transition);
     }
+    .btn-outline:hover { border-color: var(--text); color: var(--text); }
 
-    .section-desc {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      max-width: 560px;
-      line-height: 1.75;
+    /* ── Timeline panel (hero visual) ── */
+    .tl-panel {
+      border: 1px solid var(--border2);
+      background: var(--panel);
+      box-shadow: 0 40px 80px -40px rgba(0,0,0,.9);
+      font-family: var(--mono);
     }
-
-    .section-head { margin-bottom: 3.5rem; }
-
-    /* ════════════════════════════════════════════
-       WHY REMOTE
-    ════════════════════════════════════════════ */
-    #why {
-      background: var(--bg2);
-    }
-
-    .why-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-    }
-
-    .problem-card {
-      background: rgba(216,216,216,.04);
-      border: 1px solid rgba(216,216,216,.15);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-    }
-    .problem-card h3 {
-      color: var(--gold);
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
+    .tl-head, .tl-foot {
       display: flex;
       align-items: center;
-      gap: .5rem;
+      justify-content: space-between;
+      padding: 12px 16px;
+      font-size: 11px;
+      color: var(--muted);
     }
-
-    .solution-card {
-      background: var(--cyan-glow);
-      border: 1px solid rgba(230,57,70,.25);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
+    .tl-head { border-bottom: 1px solid var(--border); }
+    .tl-foot { border-top: 1px solid var(--border); font-size: 10px; color: var(--faint); gap: 8px; }
+    .tl-ok, .tl-status { color: var(--red); }
+    .tl-ruler {
+      display: flex;
+      padding: 10px 16px 6px;
+      font-size: 9px;
+      color: var(--faint);
+      letter-spacing: .08em;
     }
-    .solution-card h3 {
-      color: var(--cyan);
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
+    .tl-gutter { width: 104px; flex-shrink: 0; }
+    .tl-marks { flex: 1; display: flex; justify-content: space-between; }
+    .tl-tracks { position: relative; padding: 0 16px 16px; }
+    .tl-playhead {
+      position: absolute;
+      top: 0; bottom: 16px;
+      width: 1px;
+      background: var(--red);
+      box-shadow: 0 0 12px rgba(255,48,56,.8);
+      animation: playhead 9s ease-in-out infinite alternate;
+      z-index: 2;
+    }
+    @keyframes playhead { 0% { left: 8%; } 100% { left: 92%; } }
+    .tl-track {
       display: flex;
       align-items: center;
-      gap: .5rem;
+      gap: 12px;
+      height: 38px;
+      border-top: 1px solid rgba(255,255,255,.06);
     }
+    .tl-track:last-child { border-bottom: 1px solid rgba(255,255,255,.06); }
+    .tl-label {
+      width: 92px;
+      flex-shrink: 0;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: .06em;
+    }
+    .tl-lane { flex: 1; display: flex; gap: 6px; height: 16px; }
+    .tl-clip { background: var(--red-dim); border-left: 2px solid var(--red); }
+    .tl-clip.played { background: rgba(255,48,56,.9); border-left: none; }
+    .tl-clip.idle { background: rgba(255,255,255,.14); border-left: none; }
+    .tl-btn { width: 10px; background: rgba(255,255,255,.14); }
+    .tl-btn.on { background: var(--red); }
+    .tl-lane.btns { gap: 4px; }
 
-    .check-list {
-      list-style: none;
+    /* ── Marquee ── */
+    .marquee {
+      border-top: 1px solid var(--border);
+      overflow: hidden;
+      padding: 16px 0;
+      margin-top: clamp(3rem, 6vw, 5.5rem);
+      position: relative;
+      z-index: 2;
+    }
+    .marquee-inner { display: flex; width: max-content; animation: marquee 34s linear infinite; }
+    .marquee-set {
       display: flex;
-      flex-direction: column;
-      gap: .75rem;
+      gap: 56px;
+      padding-right: 56px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .14em;
+      color: var(--faint);
+      white-space: nowrap;
     }
-    .check-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: .6rem;
-      color: var(--text-muted);
-      font-size: .95rem;
-    }
-    .check-list li .ico { flex-shrink: 0; margin-top: .1rem; }
-    .check-list li strong { color: var(--text); }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-    /* ════════════════════════════════════════════
-       SERVICES
-    ════════════════════════════════════════════ */
-    #services { background: var(--bg); }
+    /* ════════ WHY / PROBLEM ════════ */
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
+    .problem-card, .solution-card { border: 1px solid rgba(255,255,255,.1); padding: 36px 32px 32px; }
+    .problem-card { background: linear-gradient(180deg, rgba(138,144,153,.06), transparent 60%); }
+    .solution-card { border-color: rgba(255,48,56,.35); background: linear-gradient(180deg, rgba(255,48,56,.07), transparent 60%); }
+    .card-label { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 26px; }
+    .problem-card .card-label { color: var(--muted); }
+    .solution-card .card-label { color: var(--red); }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+    .check-list li { display: flex; gap: 14px; align-items: flex-start; color: var(--text-soft); font-size: .94rem; line-height: 1.55; }
+    .check-list li strong { color: var(--text); font-weight: 600; }
+    .check-list .ico { font-family: var(--mono); font-size: 14px; line-height: 1.5; flex-shrink: 0; }
+    .problem-card .ico { color: var(--muted); }
+    .solution-card .ico { color: var(--red); }
 
+    .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
+    .benefit-card { border: 1px solid rgba(255,255,255,.1); padding: 32px; }
+    .benefit-num { font-family: var(--mono); font-size: 11px; color: var(--red); margin-bottom: 18px; }
+    .benefit-card h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -.02em; margin-bottom: 12px; color: var(--text); }
+    .benefit-card p { font-size: .94rem; line-height: 1.6; color: var(--muted); }
+
+    /* ════════ SERVICES ════════ */
+    #services { background: var(--bg2); }
+    .services-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; margin-bottom: 56px; flex-wrap: wrap; }
+    .services-head .section-desc { font-size: 1rem; line-height: 1.6; color: var(--muted); max-width: 380px; }
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.1);
     }
-
-    .service-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      transition: all var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-    .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--cyan), transparent);
-      opacity: 0;
-      transition: opacity var(--transition);
-    }
-    .service-card:hover {
-      border-color: rgba(230,57,70,.35);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(0,0,0,.3);
-    }
-    .service-card:hover::before { opacity: 1; }
-
-    .service-icon {
-      width: 52px;
-      height: 52px;
-      background: var(--cyan-glow);
-      border: 1px solid rgba(230,57,70,.2);
-      border-radius: var(--radius);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .service-card h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: .6rem;
-    }
-    .service-card p {
-      color: var(--text-muted);
-      font-size: .9rem;
-      line-height: 1.65;
-    }
-
-    .service-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .4rem;
-      margin-top: 1.25rem;
-    }
+    .service-card { background: var(--bg2); padding: 40px 32px; transition: background var(--transition); }
+    .service-card:hover { background: #121317; }
+    .service-num { font-family: var(--mono); font-size: 11px; color: var(--red); margin-bottom: 24px; }
+    .service-card h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; margin-bottom: 14px; color: var(--text); }
+    .service-card p { font-size: .94rem; line-height: 1.6; color: var(--muted); margin-bottom: 24px; }
+    .service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
     .tag {
-      background: var(--surface2);
-      color: var(--cyan);
-      font-size: .72rem;
-      font-weight: 600;
-      padding: .2rem .6rem;
-      border-radius: 4px;
-      letter-spacing: .03em;
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 5px 9px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .06em;
+      color: var(--faint);
+      text-transform: uppercase;
     }
 
-    /* ════════════════════════════════════════════
-       BENEFITS
-    ════════════════════════════════════════════ */
-    #benefits { background: var(--bg2); }
-
-    .benefits-grid {
+    /* ════════ STATS + EXPERIENCE ════════ */
+    .stats-band {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(4, 1fr);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
     }
-
-    .benefit-card {
-      display: flex;
-      gap: 1.25rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      transition: border-color var(--transition);
-    }
-    .benefit-card:hover { border-color: rgba(230,57,70,.35); }
-
-    .benefit-num {
-      flex-shrink: 0;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--cyan), var(--cyan-dim));
-      color: #fff;
-      font-size: .9rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .benefit-card h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: .4rem;
-    }
-    .benefit-card p {
-      color: var(--text-muted);
-      font-size: .9rem;
-      line-height: 1.65;
-    }
-
-    /* ════════════════════════════════════════════
-       EXPERIENCE / ABOUT
-    ════════════════════════════════════════════ */
-    #experience { background: var(--bg); }
-
-    .exp-inner {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr;
-      gap: 4rem;
-      align-items: center;
-    }
-
-    .exp-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      text-align: center;
-    }
+    .stat-box { padding: 44px 32px; border-right: 1px solid var(--border); }
+    .stat-box:last-child { border-right: none; }
     .stat-box .num {
-      font-size: 2.4rem;
-      font-weight: 900;
-      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: clamp(2.2rem, 3.4vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -.04em;
       line-height: 1;
-      margin-bottom: .25rem;
-    }
-    .stat-box .lbl {
-      font-size: .82rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .exp-text p {
-      color: var(--text-muted);
-      line-height: 1.8;
-      margin-bottom: 1rem;
-      font-size: .97rem;
-    }
-    .exp-text p:last-child { margin-bottom: 0; }
-
-    .tech-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .5rem;
-      margin-top: 1.5rem;
-    }
-    .tech-pill {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: .4rem .9rem;
-      font-size: .82rem;
-      font-weight: 600;
       color: var(--text);
     }
+    .stat-box:first-child .num { color: var(--red); }
+    .stat-box .lbl { margin-top: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--faint); text-transform: uppercase; }
 
-    /* ════════════════════════════════════════════
-       FAQ (for AEO/AI SEO visibility)
-    ════════════════════════════════════════════ */
+    .exp-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2.5rem, 5vw, 4.5rem); padding: clamp(4.5rem, 9vw, 6.5rem) 0 clamp(4.5rem, 9vw, 7rem); }
+    .exp-text p { font-size: 1.05rem; line-height: 1.65; color: var(--text-soft); margin-bottom: 22px; text-wrap: pretty; }
+    .tech-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.1);
+      margin-top: 36px;
+    }
+    .tech-pill { background: var(--bg); padding: 14px 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+
+    /* ════════ FAQ ════════ */
     #faq { background: var(--bg2); }
-
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      max-width: 720px;
-    }
-
-    details.faq-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: border-color var(--transition);
-    }
-    details.faq-item[open] { border-color: rgba(230,57,70,.35); }
-    details.faq-item[open] summary { color: var(--cyan); }
-
+    .faq-inner { display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(2.5rem, 5vw, 4.5rem); }
+    .faq-list { border-top: 1px solid rgba(255,255,255,.1); }
+    details.faq-item { border-bottom: 1px solid rgba(255,255,255,.1); }
     details.faq-item summary {
       list-style: none;
-      padding: 1.1rem 1.5rem;
-      font-weight: 600;
-      font-size: .97rem;
-      cursor: pointer;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      gap: 32px;
+      padding: 24px 0;
+      font-size: 1.08rem;
+      font-weight: 500;
+      letter-spacing: -.01em;
+      cursor: pointer;
       color: var(--text);
-      transition: color var(--transition);
     }
     details.faq-item summary::-webkit-details-marker { display: none; }
     details.faq-item summary::after {
       content: '+';
-      color: var(--cyan);
-      font-size: 1.3rem;
+      color: var(--red);
+      font-size: 20px;
       line-height: 1;
-      transition: transform var(--transition);
+      transition: transform .2s;
+      flex-shrink: 0;
     }
     details.faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-answer { margin: 0 0 26px; font-size: .94rem; line-height: 1.65; color: var(--muted); max-width: 640px; }
 
-    .faq-answer {
-      padding: 0 1.5rem 1.25rem;
-      color: var(--text-muted);
-      font-size: .93rem;
-      line-height: 1.75;
-    }
-
-    /* ════════════════════════════════════════════
-       CONTACT
-    ════════════════════════════════════════════ */
-    #contact { background: var(--bg); }
-
-    .contact-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-
-    .contact-info p {
-      color: var(--text-muted);
-      margin-bottom: .75rem;
-      font-size: .97rem;
-      line-height: 1.75;
-    }
-
+    /* ════════ CONTACT ════════ */
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5vw, 4.5rem); }
+    .contact-info > p { font-size: 1.05rem; line-height: 1.65; color: var(--text-soft); max-width: 460px; margin-bottom: 22px; }
     .contact-detail {
+      display: block;
+      border: 1px solid var(--border2);
+      padding: 26px 28px;
+      margin-top: 18px;
+      transition: border-color var(--transition);
+    }
+    .contact-detail:hover { border-color: var(--red); }
+    .contact-detail .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--faint); margin-bottom: 10px; }
+    .contact-detail a { font-size: 1.3rem; font-weight: 500; letter-spacing: -.02em; color: var(--text); }
+    .contact-detail a:hover { color: var(--red); }
+    .contact-global {
       display: flex;
       align-items: center;
-      gap: .75rem;
-      margin-top: 1.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem 1.25rem;
+      gap: 10px;
+      margin-top: 24px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--faint);
+      text-transform: uppercase;
     }
-    .contact-detail .ico { font-size: 1.3rem; }
-    .contact-detail a { color: var(--cyan); font-weight: 600; font-size: 1rem; }
-    .contact-detail a:hover { color: #fff; }
+    .contact-global::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
 
-    .contact-form {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-    }
-    .contact-form h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 1.5rem;
-    }
-
-    .form-group { margin-bottom: 1.1rem; }
+    .contact-form { border: 1px solid var(--border2); background: var(--panel); padding: 40px; }
+    .contact-form h3 { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--red); font-weight: 500; margin-bottom: 28px; text-transform: uppercase; }
+    .form-group { margin-bottom: 20px; }
     .form-group label {
       display: block;
-      font-size: .85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: .4rem;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .1em;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
     }
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
+    .form-group input, .form-group textarea, .form-group select {
       width: 100%;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: .75rem 1rem;
+      background: var(--bg);
+      border: 1px solid rgba(255,255,255,.14);
       color: var(--text);
-      font-size: .95rem;
-      font-family: inherit;
+      padding: 13px 14px;
+      font-size: .94rem;
+      font-family: var(--sans);
       transition: border-color var(--transition);
       resize: vertical;
     }
-    .form-group input:focus,
-    .form-group textarea:focus,
-    .form-group select:focus {
-      outline: none;
-      border-color: var(--cyan);
-    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--red); }
     .form-group textarea { min-height: 110px; }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-consent { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; font-size: .85rem; color: var(--muted); }
+    .form-consent input { margin-top: 4px; accent-color: var(--red); }
+    .form-consent a { text-decoration: underline; }
     .btn-submit {
       width: 100%;
-      padding: .9rem;
-      background: linear-gradient(135deg, var(--cyan), var(--cyan-dim));
-      color: #fff;
-      font-weight: 700;
-      font-size: 1rem;
+      padding: 16px;
+      background: var(--red);
+      color: var(--text);
+      font-weight: 600;
+      font-size: .94rem;
+      font-family: var(--sans);
       border: none;
-      border-radius: var(--radius);
       cursor: pointer;
-      transition: all var(--transition);
-      margin-top: .5rem;
+      transition: background var(--transition);
     }
-    .btn-submit:hover { background: #fff; color: var(--cyan-dim); transform: translateY(-1px); }
+    .btn-submit:hover { background: var(--red-hover); }
+    .form-note { margin-top: 14px; font-size: .78rem; line-height: 1.5; color: var(--faint); }
 
-    /* ════════════════════════════════════════════
-       FOOTER
-    ════════════════════════════════════════════ */
-    footer {
-      background: var(--bg2);
-      border-top: 1px solid var(--border);
-      padding: 3rem clamp(1rem,5vw,3rem) 2rem;
-    }
-
-    .footer-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-    }
-
-    .footer-top {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 3rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .footer-brand p {
-      color: var(--text-muted);
-      font-size: .88rem;
-      line-height: 1.7;
-      margin-top: .75rem;
-      max-width: 320px;
-    }
-
-    .footer-logo {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #fff;
-    }
-    .footer-logo span { color: var(--cyan); }
-
-    .footer-col h4 {
-      font-size: .82rem;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
-    .footer-col ul li a { color: var(--text-muted); font-size: .88rem; transition: color var(--transition); }
-    .footer-col ul li a:hover { color: var(--cyan); }
-
+    /* ════════ FOOTER ════════ */
+    footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 64px clamp(1rem, 3vw, 2.5rem) 32px; }
+    .footer-inner { max-width: var(--max-w); margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 1.4fr .8fr .8fr; gap: 56px; margin-bottom: 40px; }
+    .footer-logo { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; letter-spacing: -.025em; font-weight: 600; color: var(--text); }
+    .footer-logo::before { content: ""; width: 24px; height: 24px; background: url('assets/symbol-color.svg') no-repeat center / contain; }
+    .footer-logo span { font-weight: 300; color: var(--text); }
+    .footer-brand p { color: var(--faint); font-size: .87rem; line-height: 1.6; margin-top: 16px; max-width: 380px; }
+    .footer-brand p a { font-family: var(--mono); font-size: .82rem; }
+    .footer-col h4 { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul li a { color: var(--faint); font-size: .87rem; }
+    .footer-col ul li a:hover { color: var(--text); }
     .footer-bottom {
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding-top: 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
-      color: var(--text-muted);
-      font-size: .82rem;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #5A5F68;
     }
+    .footer-legal-links { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0 14px; }
+    .footer-legal-links a { white-space: nowrap; }
+    .footer-legal-links a { color: var(--faint); font-size: .78rem; text-decoration: underline; }
+    .footer-legal-links a:hover { color: var(--text); }
+    .footer-keywords { font-size: .72rem; color: rgba(106,111,120,.55); margin-top: 12px; line-height: 1.6; }
 
-    .footer-keywords {
-      font-size: .78rem;
-      color: rgba(122,154,181,.5);
-      margin-top: .5rem;
-      line-height: 1.6;
-    }
-
-    /* ════════════════════════════════════════════
-       FORM CONSENT & NOTE
-    ════════════════════════════════════════════ */
-    .form-consent {
-      display: flex;
-      align-items: flex-start;
-      gap: .6rem;
-      margin-bottom: 1rem;
-      font-size: .85rem;
-      color: var(--text-muted);
-    }
-    .form-consent input { margin-top: .3rem; accent-color: var(--cyan); }
-    .form-consent a { text-decoration: underline; }
-
-    .form-note {
-      margin-top: .75rem;
-      font-size: .78rem;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-    /* ════════════════════════════════════════════
-       COOKIE BANNER
-    ════════════════════════════════════════════ */
+    /* ════════ COOKIE BANNER ════════ */
     #cookie-banner {
       position: fixed;
       bottom: 0; left: 0; right: 0;
       z-index: 200;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 1.1rem clamp(1rem,4vw,3rem);
+      background: var(--panel);
+      border-top: 1px solid var(--border2);
+      padding: 1.1rem clamp(1rem, 4vw, 3rem);
       display: none;
       gap: 1.25rem;
       align-items: center;
@@ -1104,42 +776,30 @@
       box-shadow: 0 -8px 30px rgba(0,0,0,.5);
     }
     #cookie-banner.visible { display: flex; }
-    #cookie-banner p {
-      color: var(--text-muted);
-      font-size: .85rem;
-      line-height: 1.6;
-      max-width: 640px;
-      margin: 0;
-    }
+    #cookie-banner p { color: var(--muted); font-size: .85rem; line-height: 1.6; max-width: 640px; margin: 0; }
     #cookie-banner p a { text-decoration: underline; }
     .cookie-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
     .cookie-btn {
       padding: .55rem 1.3rem;
-      border-radius: 999px;
       font-size: .85rem;
-      font-weight: 700;
+      font-weight: 600;
+      font-family: var(--sans);
       cursor: pointer;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255,255,255,.2);
       background: transparent;
       color: var(--text);
       transition: all var(--transition);
     }
-    .cookie-btn.accept {
-      background: linear-gradient(135deg, var(--cyan), var(--cyan-dim));
-      border: none;
-      color: #fff;
-    }
-    .cookie-btn:hover { border-color: var(--cyan); color: var(--cyan); }
-    .cookie-btn.accept:hover { background: #fff; color: var(--cyan-dim); }
+    .cookie-btn:hover { border-color: var(--text); }
+    .cookie-btn.accept { background: var(--red); border-color: var(--red); }
+    .cookie-btn.accept:hover { background: var(--red-hover); }
 
-    /* ════════════════════════════════════════════
-       LEGAL MODAL
-    ════════════════════════════════════════════ */
+    /* ════════ LEGAL MODAL ════════ */
     #legal-modal {
       position: fixed;
       inset: 0;
       z-index: 300;
-      background: rgba(0,0,0,.7);
+      background: rgba(0,0,0,.75);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1147,9 +807,8 @@
     }
     #legal-modal.open { display: flex; }
     .legal-content {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      background: var(--panel);
+      border: 1px solid var(--border2);
       max-width: 720px;
       width: 100%;
       max-height: 85vh;
@@ -1157,85 +816,77 @@
       padding: 2rem;
       position: relative;
     }
-    .legal-content h2 { color: #fff; font-size: 1.3rem; margin-bottom: 1rem; }
-    .legal-content h3 { color: var(--cyan); font-size: 1rem; margin: 1.25rem 0 .5rem; }
-    .legal-content p, .legal-content li {
-      color: var(--text-muted);
-      font-size: .88rem;
-      line-height: 1.7;
-      margin-bottom: .6rem;
-    }
+    .legal-content h2 { color: var(--text); font-size: 1.3rem; letter-spacing: -.02em; margin-bottom: 1rem; }
+    .legal-content h3 { color: var(--red); font-size: .95rem; margin: 1.25rem 0 .5rem; }
+    .legal-content p, .legal-content li { color: var(--muted); font-size: .88rem; line-height: 1.7; margin-bottom: .6rem; }
     .legal-content ul { padding-left: 1.2rem; }
     .legal-close {
       position: sticky;
       top: 0;
       float: right;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--border2);
       width: 34px; height: 34px;
       color: var(--text);
       font-size: 1.1rem;
       cursor: pointer;
       transition: all var(--transition);
     }
-    .legal-close:hover { color: var(--cyan); border-color: var(--cyan); }
+    .legal-close:hover { color: var(--red); border-color: var(--red); }
     .legal-doc { display: none; }
     .legal-doc.active { display: block; }
 
-    .footer-legal-links {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-top: .4rem;
-    }
-    .footer-legal-links a {
-      color: var(--text-muted);
-      font-size: .78rem;
-      text-decoration: underline;
-    }
-    .footer-legal-links a:hover { color: var(--cyan); }
-
-    /* ════════════════════════════════════════════
-       RESPONSIVE
-    ════════════════════════════════════════════ */
-    @media (max-width: 900px) {
-      .hero-content    { grid-template-columns: 1fr; }
-      .hero-visual     { display: none; }
-      .why-grid        { grid-template-columns: 1fr; }
-      .exp-inner       { grid-template-columns: 1fr; gap: 2.5rem; }
-      .contact-inner   { grid-template-columns: 1fr; gap: 2rem; }
-      .footer-top      { grid-template-columns: 1fr 1fr; }
-      .footer-brand    { grid-column: 1 / -1; }
+    /* ════════ SCROLL REVEALS ════════ */
+    .reveal { opacity: 0; transform: translateY(60px); transition: opacity .8s ease, transform .8s cubic-bezier(.16,1,.3,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .tl-playhead, .marquee-inner, .hero-badge::before { animation: none; }
+      html { scroll-behavior: auto; }
     }
 
+    /* ════════ RESPONSIVE ════════ */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .stats-band { grid-template-columns: 1fr 1fr; }
+      .stat-box { border-bottom: 1px solid var(--border); }
+      .stat-box:nth-child(2n) { border-right: none; }
+      .exp-inner, .faq-inner, .contact-inner { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
     @media (max-width: 640px) {
-      .nav-links       { display: none; }
-      .btn-nav         { display: none; }
-      .hamburger       { display: flex; }
-      .form-row        { grid-template-columns: 1fr; }
-      .footer-top      { grid-template-columns: 1fr; }
-      .exp-stats       { grid-template-columns: 1fr 1fr; }
-      .hero-ctas       { flex-direction: column; }
-      .hero-ctas a     { text-align: center; justify-content: center; }
+      .container, .hero-content { padding-left: 20px; padding-right: 20px; }
+      .nav-links { display: none; }
+      .btn-nav { display: none; }
+      .hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .hero-ctas a { flex: 1; text-align: center; }
+      .tl-label { width: 70px; font-size: 9px; }
+      .faq-inner .section-title { margin-bottom: 8px; }
     }
   </style>
 </head>
 
-<!-- lang attribute drives bilingual display -->
 <body>
 
-<!-- ╔══════════════════════════════════════╗
-     ║  NAVBAR                              ║
-     ╚══════════════════════════════════════╝ -->
+<!-- ═══════ NAVBAR ═══════ -->
 <nav id="navbar" role="navigation" aria-label="Main navigation">
-  <a href="/" class="nav-logo" aria-label="MRMAVLab Home">MRM<span>AV</span>Lab</a>
+  <a href="/" class="nav-logo" aria-label="MRMAVLab Home">
+    <img src="assets/symbol-color.svg" alt="" aria-hidden="true">
+    <span class="wordmark">MRM<span class="lt">AV</span>Lab</span>
+  </a>
 
   <ul class="nav-links">
-    <li><a href="#why"        class="en-only">Why Remote</a><a href="#why"        class="es-only">¿Por qué remoto?</a></li>
+    <li><a href="#why"        class="en-only">Why remote</a><a href="#why"        class="es-only">Por qué remoto</a></li>
     <li><a href="#services"   class="en-only">Services</a><a href="#services"   class="es-only">Servicios</a></li>
     <li><a href="#experience" class="en-only">Experience</a><a href="#experience" class="es-only">Experiencia</a></li>
-    <li><a href="#faq"        class="en-only">FAQ</a><a href="#faq"        class="es-only">FAQ</a></li>
+    <li><a href="#faq">FAQ</a></li>
     <li><a href="#contact"    class="en-only">Contact</a><a href="#contact"    class="es-only">Contacto</a></li>
   </ul>
 
@@ -1244,8 +895,8 @@
       <button class="lang-btn active" id="btn-en" onclick="setLang('en')" aria-pressed="true">EN</button>
       <button class="lang-btn"        id="btn-es" onclick="setLang('es')" aria-pressed="false">ES</button>
     </div>
-    <a href="#contact" class="btn-nav en-only">Get a Quote</a>
-    <a href="#contact" class="btn-nav es-only">Solicitar presupuesto</a>
+    <a href="#contact" class="btn-nav en-only">Get a quote</a>
+    <a href="#contact" class="btn-nav es-only">Pedir presupuesto</a>
   </div>
 
   <button class="hamburger" id="hamburger" aria-label="Open menu" onclick="toggleMenu()">
@@ -1255,8 +906,8 @@
 
 <!-- Mobile nav -->
 <div class="mobile-menu" id="mobile-menu" role="menu">
-  <a href="#why"        onclick="toggleMenu()" class="en-only">Why Remote</a>
-  <a href="#why"        onclick="toggleMenu()" class="es-only">¿Por qué remoto?</a>
+  <a href="#why"        onclick="toggleMenu()" class="en-only">Why remote</a>
+  <a href="#why"        onclick="toggleMenu()" class="es-only">Por qué remoto</a>
   <a href="#services"   onclick="toggleMenu()" class="en-only">Services</a>
   <a href="#services"   onclick="toggleMenu()" class="es-only">Servicios</a>
   <a href="#experience" onclick="toggleMenu()" class="en-only">Experience</a>
@@ -1266,706 +917,357 @@
   <a href="#contact"    onclick="toggleMenu()" class="es-only">Contacto</a>
 </div>
 
-
-<!-- ╔══════════════════════════════════════╗
-     ║  HERO                                ║
-     ╚══════════════════════════════════════╝ -->
 <main>
+<!-- ═══════ HERO ═══════ -->
 <section id="hero" aria-label="Hero">
   <div class="hero-grid" aria-hidden="true"></div>
-  <div class="hero-glow"  aria-hidden="true"></div>
-  <div class="orb orb-1" aria-hidden="true"></div>
-  <div class="orb orb-2" aria-hidden="true"></div>
-  <div class="orb orb-3" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
 
   <div class="hero-content">
     <div class="hero-text">
       <!-- EN -->
       <div class="en-only">
-        <div class="hero-badge">Remote AV Programming Specialist</div>
-        <h1 class="hero-title">
-          <span class="line1">Media Server</span>
-          <span class="line2">Preprogrammed.</span>
-          <span class="line3">Plug-and-play before your load-in.</span>
-        </h1>
+        <div class="hero-badge">Remote AV programming · Since 2005</div>
+        <h1 class="hero-title">Your media server, show-ready before load-in.</h1>
         <p class="hero-desc">
-          Pixera, WATCHOUT&nbsp;7 &amp; Resolume Arena shows built remotely — cues,
-          timelines, compositing, plus Barco E2 &amp; Analog Way switcher
+          Pixera, WATCHOUT&nbsp;7 and Resolume Arena shows built remotely — cues,
+          timelines, compositing, plus Barco E2 and Analog Way switcher
           integration — so your venue day is about results, not setup.
         </p>
         <div class="hero-ctas">
-          <a href="#contact" class="btn-primary">Get a Quote →</a>
-          <a href="#services" class="btn-outline">See Services</a>
-        </div>
-        <div class="hero-trust">
-          <div class="trust-pill"><strong>20+</strong> years in AV</div>
-          <div class="trust-pill"><strong>Pixera</strong></div>
-          <div class="trust-pill"><strong>WATCHOUT 7</strong></div>
-          <div class="trust-pill"><strong>Resolume Arena</strong></div>
-          <div class="trust-pill"><strong>Barco E2</strong> · <strong>Analog Way</strong></div>
-          <div class="trust-pill"><strong>Bitfocus Companion</strong></div>
+          <a href="#contact" class="btn-primary">Get a quote →</a>
+          <a href="#services" class="btn-outline">See services</a>
         </div>
       </div>
-
       <!-- ES -->
       <div class="es-only">
-        <div class="hero-badge">Especialista en programación remota AV</div>
-        <h1 class="hero-title">
-          <span class="line1">Servidor de medios</span>
-          <span class="line2">preprogramado.</span>
-          <span class="line3">Plug-and-play antes de tu montaje.</span>
-        </h1>
+        <div class="hero-badge">Programación AV remota · Desde 2005</div>
+        <h1 class="hero-title">Tu servidor de medios, listo antes del montaje.</h1>
         <p class="hero-desc">
           Shows en Pixera, WATCHOUT&nbsp;7 y Resolume Arena construidos en remoto
-          — cues, líneas de tiempo, composición, e integración de switchers
+          — cues, líneas de tiempo, composición e integración de switchers
           Barco E2 y Analog Way — para que el día en sala sea de resultados,
           no de configuración.
         </p>
         <div class="hero-ctas">
-          <a href="#contact" class="btn-primary">Solicitar presupuesto →</a>
+          <a href="#contact" class="btn-primary">Pedir presupuesto →</a>
           <a href="#services" class="btn-outline">Ver servicios</a>
         </div>
-        <div class="hero-trust">
-          <div class="trust-pill"><strong>+20</strong> años en AV</div>
-          <div class="trust-pill"><strong>Pixera</strong></div>
-          <div class="trust-pill"><strong>WATCHOUT 7</strong></div>
-          <div class="trust-pill"><strong>Resolume Arena</strong></div>
-          <div class="trust-pill"><strong>Barco E2</strong> · <strong>Analog Way</strong></div>
-          <div class="trust-pill"><strong>Bitfocus Companion</strong></div>
-        </div>
       </div>
     </div>
 
-    <!-- SVG Hero Illustration -->
+    <!-- Timeline panel -->
     <div class="hero-visual" aria-hidden="true">
-      <div class="server-card">
-        <svg viewBox="0 0 440 380" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live event stage with LED megascreen and media server rack">
-          <defs>
-            <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#e63946" stop-opacity=".55"/>
-              <stop offset="1" stop-color="#e63946" stop-opacity="0"/>
-            </linearGradient>
-            <linearGradient id="beamGradW" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#d8d8d8" stop-opacity=".4"/>
-              <stop offset="1" stop-color="#d8d8d8" stop-opacity="0"/>
-            </linearGradient>
-            <linearGradient id="screenGlow" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#2a0d10"/>
-              <stop offset="1" stop-color="#13070a"/>
-            </linearGradient>
-          </defs>
-
-          <!-- ══ TRUSS (rigging) ══ -->
-          <rect x="20" y="28" width="400" height="10" fill="#1f1f23" stroke="#3a3a40" stroke-width="1"/>
-          <line x1="30" y1="28" x2="42" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="42" y1="28" x2="30" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="70" y1="28" x2="82" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="82" y1="28" x2="70" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="110" y1="28" x2="122" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="122" y1="28" x2="110" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="150" y1="28" x2="162" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="162" y1="28" x2="150" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="190" y1="28" x2="202" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="202" y1="28" x2="190" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="230" y1="28" x2="242" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="242" y1="28" x2="230" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="270" y1="28" x2="282" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="282" y1="28" x2="270" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="310" y1="28" x2="322" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="322" y1="28" x2="310" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="350" y1="28" x2="362" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="362" y1="28" x2="350" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="390" y1="28" x2="402" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-          <line x1="402" y1="28" x2="390" y2="38" stroke="#3a3a40" stroke-width="1.2"/>
-
-          <!-- ══ MOVING HEADS + BEAMS ══ -->
-          <rect x="48" y="38" width="14" height="16" rx="3" fill="#2a2a2f"/>
-          <polygon points="55,54 25,170 85,170" fill="url(#beamGrad)">
-            <animateTransform attributeName="transform" type="rotate" values="-6 55 54; 6 55 54; -6 55 54" dur="7s" repeatCount="indefinite"/>
-          </polygon>
-          <rect x="160" y="38" width="14" height="16" rx="3" fill="#2a2a2f"/>
-          <polygon points="167,54 142,160 192,160" fill="url(#beamGradW)">
-            <animateTransform attributeName="transform" type="rotate" values="5 167 54; -5 167 54; 5 167 54" dur="9s" repeatCount="indefinite"/>
-          </polygon>
-          <rect x="266" y="38" width="14" height="16" rx="3" fill="#2a2a2f"/>
-          <polygon points="273,54 248,160 298,160" fill="url(#beamGradW)">
-            <animateTransform attributeName="transform" type="rotate" values="-5 273 54; 5 273 54; -5 273 54" dur="8s" repeatCount="indefinite"/>
-          </polygon>
-          <rect x="378" y="38" width="14" height="16" rx="3" fill="#2a2a2f"/>
-          <polygon points="385,54 355,170 415,170" fill="url(#beamGrad)">
-            <animateTransform attributeName="transform" type="rotate" values="6 385 54; -6 385 54; 6 385 54" dur="7.5s" repeatCount="indefinite"/>
-          </polygon>
-
-          <!-- ══ LED MEGASCREEN ══ -->
-          <rect x="58" y="70" width="324" height="170" rx="4" fill="#0c0c0f" stroke="#3a3a40" stroke-width="2"/>
-          <rect x="64" y="76" width="312" height="158" rx="2" fill="url(#screenGlow)"/>
-          <!-- LED pixel grid -->
-          <g stroke="#000" stroke-width=".5" opacity=".35">
-            <line x1="64" y1="96"  x2="376" y2="96"/>
-            <line x1="64" y1="116" x2="376" y2="116"/>
-            <line x1="64" y1="136" x2="376" y2="136"/>
-            <line x1="64" y1="156" x2="376" y2="156"/>
-            <line x1="64" y1="176" x2="376" y2="176"/>
-            <line x1="64" y1="196" x2="376" y2="196"/>
-            <line x1="64" y1="216" x2="376" y2="216"/>
-            <line x1="103" y1="76" x2="103" y2="234"/>
-            <line x1="142" y1="76" x2="142" y2="234"/>
-            <line x1="181" y1="76" x2="181" y2="234"/>
-            <line x1="220" y1="76" x2="220" y2="234"/>
-            <line x1="259" y1="76" x2="259" y2="234"/>
-            <line x1="298" y1="76" x2="298" y2="234"/>
-            <line x1="337" y1="76" x2="337" y2="234"/>
-          </g>
-          <!-- Screen content: abstract visual -->
-          <circle cx="220" cy="150" r="46" stroke="#e63946" stroke-width="2.5" fill="none" opacity=".9">
-            <animate attributeName="r" values="42;50;42" dur="5s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="220" cy="150" r="28" stroke="#d8d8d8" stroke-width="1.5" fill="none" opacity=".5">
-            <animate attributeName="r" values="30;22;30" dur="5s" repeatCount="indefinite"/>
-          </circle>
-          <!-- Flowing artistic waves -->
-          <path d="M 70 170 C 110 130, 150 200, 220 160 S 330 120, 372 165" stroke="#e63946" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55">
-            <animate attributeName="d"
-              values="M 70 170 C 110 130, 150 200, 220 160 S 330 120, 372 165;
-                      M 70 160 C 110 200, 150 125, 220 165 S 330 195, 372 150;
-                      M 70 170 C 110 130, 150 200, 220 160 S 330 120, 372 165"
-              dur="9s" repeatCount="indefinite"/>
-          </path>
-          <path d="M 70 190 C 130 220, 180 150, 240 185 S 340 215, 372 180" stroke="#d8d8d8" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".28">
-            <animate attributeName="d"
-              values="M 70 190 C 130 220, 180 150, 240 185 S 340 215, 372 180;
-                      M 70 185 C 130 150, 180 215, 240 175 S 340 150, 372 195;
-                      M 70 190 C 130 220, 180 150, 240 185 S 340 215, 372 180"
-              dur="11s" repeatCount="indefinite"/>
-          </path>
-          <!-- Floating light particles -->
-          <circle cx="120" cy="135" r="2.5" fill="#e63946" opacity=".7">
-            <animate attributeName="cy" values="135;115;135" dur="6s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values=".7;.15;.7" dur="6s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="158" cy="195" r="2" fill="#d8d8d8" opacity=".5">
-            <animate attributeName="cy" values="195;175;195" dur="7.5s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values=".5;.1;.5" dur="7.5s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="290" cy="120" r="2.5" fill="#d8d8d8" opacity=".6">
-            <animate attributeName="cy" values="120;140;120" dur="8s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values=".6;.15;.6" dur="8s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="330" cy="190" r="2" fill="#e63946" opacity=".6">
-            <animate attributeName="cy" values="190;170;190" dur="5.5s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values=".6;.2;.6" dur="5.5s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="100" cy="210" r="1.8" fill="#e63946" opacity=".45">
-            <animate attributeName="cy" values="210;195;210" dur="7s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values=".45;.1;.45" dur="7s" repeatCount="indefinite"/>
-          </circle>
-          <!-- MRMAVLab mark on screen -->
-          <text x="220" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#f2f2f2" font-family="sans-serif" letter-spacing="1">MRM<tspan fill="#e63946">AV</tspan>Lab</text>
-
-          <!-- ══ STAGE DECK ══ -->
-          <rect x="38" y="240" width="364" height="14" fill="#1f1f23" stroke="#3a3a40" stroke-width="1"/>
-          <rect x="58" y="254" width="8" height="34" fill="#18181b"/>
-          <rect x="374" y="254" width="8" height="34" fill="#18181b"/>
-          <!-- Stage front glow -->
-          <rect x="38" y="240" width="364" height="3" fill="#e63946" opacity=".55">
-            <animate attributeName="opacity" values=".55;.25;.55" dur="4s" repeatCount="indefinite"/>
-          </rect>
-
-          <!-- ══ MEDIA SERVER RACK (FOH, right side) ══ -->
-          <rect x="318" y="268" width="86" height="100" rx="5" fill="#141417" stroke="#e63946" stroke-width="1.2" stroke-opacity=".55"/>
-          <!-- Rack rails -->
-          <line x1="326" y1="272" x2="326" y2="364" stroke="#3a3a40" stroke-width="1"/>
-          <line x1="396" y1="272" x2="396" y2="364" stroke="#3a3a40" stroke-width="1"/>
-          <!-- Server units -->
-          <rect x="328" y="276" width="66" height="16" rx="2" fill="#1f1f23" stroke="#3a3a40" stroke-width=".8"/>
-          <circle cx="336" cy="284" r="2.5" fill="#e63946">
-            <animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="345" cy="284" r="2.5" fill="#d8d8d8" opacity=".7"/>
-          <rect x="354" y="281" width="34" height="6" rx="2" fill="#0c0c0f"/>
-          <rect x="328" y="296" width="66" height="16" rx="2" fill="#1f1f23" stroke="#3a3a40" stroke-width=".8"/>
-          <circle cx="336" cy="304" r="2.5" fill="#e63946">
-            <animate attributeName="opacity" values=".2;1;.2" dur="2.1s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="345" cy="304" r="2.5" fill="#d8d8d8" opacity=".5"/>
-          <rect x="354" y="301" width="34" height="6" rx="2" fill="#0c0c0f"/>
-          <rect x="328" y="316" width="66" height="16" rx="2" fill="#1f1f23" stroke="#3a3a40" stroke-width=".8"/>
-          <circle cx="336" cy="324" r="2.5" fill="#e63946">
-            <animate attributeName="opacity" values="1;.3;1" dur="1.2s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="345" cy="324" r="2.5" fill="#e63946" opacity=".4"/>
-          <rect x="354" y="321" width="34" height="6" rx="2" fill="#0c0c0f"/>
-          <rect x="328" y="336" width="66" height="16" rx="2" fill="#1f1f23" stroke="#3a3a40" stroke-width=".8"/>
-          <circle cx="336" cy="344" r="2.5" fill="#d8d8d8" opacity=".8"/>
-          <circle cx="345" cy="344" r="2.5" fill="#e63946">
-            <animate attributeName="opacity" values=".4;1;.4" dur="1.8s" repeatCount="indefinite"/>
-          </circle>
-          <rect x="354" y="341" width="34" height="6" rx="2" fill="#0c0c0f"/>
-          <!-- Rack label -->
-          <text x="361" y="362" text-anchor="middle" font-size="8" fill="#a3a3a8" font-family="monospace">MEDIA SERVERS</text>
-
-          <!-- ══ SIGNAL CABLE: rack → screen ══ -->
-          <path d="M 318 300 C 270 300 250 270 240 240" stroke="#e63946" stroke-width="1.5" fill="none" stroke-dasharray="5 5" opacity=".6">
-            <animate attributeName="stroke-dashoffset" values="0;-40" dur="2.5s" repeatCount="indefinite"/>
-          </path>
-
-          <!-- ══ AUDIENCE (silhouette heads) ══ -->
-          <g fill="#222226">
-            <circle cx="56"  cy="362" r="9"/>
-            <circle cx="84"  cy="370" r="10"/>
-            <circle cx="114" cy="360" r="9"/>
-            <circle cx="142" cy="372" r="11"/>
-            <circle cx="172" cy="362" r="9"/>
-            <circle cx="200" cy="372" r="10"/>
-            <circle cx="230" cy="361" r="9"/>
-            <circle cx="258" cy="371" r="10"/>
-            <circle cx="288" cy="363" r="9"/>
-          </g>
-        </svg>
+      <div class="tl-panel">
+        <div class="tl-head"><span>SHOW_2026_KEYNOTE.pxr</span><span class="tl-status">● PREPROGRAMMED</span></div>
+        <div class="tl-ruler">
+          <span class="tl-gutter"></span>
+          <span class="tl-marks"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span></span>
+        </div>
+        <div class="tl-tracks">
+          <div class="tl-playhead"></div>
+          <div class="tl-track">
+            <span class="tl-label">PIXERA</span>
+            <div class="tl-lane"><div class="tl-clip played" style="width:22%"></div><div class="tl-clip" style="width:34%"></div><div class="tl-clip" style="width:18%"></div></div>
+          </div>
+          <div class="tl-track">
+            <span class="tl-label">WATCHOUT 7</span>
+            <div class="tl-lane"><div class="tl-clip idle" style="width:14%"></div><div class="tl-clip" style="width:46%"></div><div class="tl-clip idle" style="width:12%"></div></div>
+          </div>
+          <div class="tl-track">
+            <span class="tl-label">BARCO E2</span>
+            <div class="tl-lane"><div class="tl-clip idle" style="width:8%"></div><div class="tl-clip idle" style="width:8%"></div><div class="tl-clip" style="width:30%"></div><div class="tl-clip idle" style="width:8%"></div></div>
+          </div>
+          <div class="tl-track">
+            <span class="tl-label">COMPANION</span>
+            <div class="tl-lane btns"><div class="tl-btn on"></div><div class="tl-btn"></div><div class="tl-btn"></div><div class="tl-btn on"></div><div class="tl-btn"></div><div class="tl-btn on"></div></div>
+          </div>
+        </div>
+        <div class="tl-foot"><span>CUE 14 / 32</span><span>UHD 3840×2160 · 60p</span><span class="tl-ok">VALIDATED</span></div>
       </div>
+    </div>
+  </div>
+
+  <!-- Platform marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-inner">
+      <div class="marquee-set"><span>PIXERA</span><span>WATCHOUT 7</span><span>RESOLUME ARENA</span><span>BARCO E2</span><span>ANALOG WAY AQUILON</span><span>BITFOCUS COMPANION</span><span>UHD / 4K</span><span>SHOW CONTROL</span></div>
+      <div class="marquee-set"><span>PIXERA</span><span>WATCHOUT 7</span><span>RESOLUME ARENA</span><span>BARCO E2</span><span>ANALOG WAY AQUILON</span><span>BITFOCUS COMPANION</span><span>UHD / 4K</span><span>SHOW CONTROL</span></div>
     </div>
   </div>
 </section>
 
-
-<!-- ╔══════════════════════════════════════╗
-     ║  WHY REMOTE                          ║
-     ╚══════════════════════════════════════╝ -->
+<!-- ═══════ WHY REMOTE ═══════ -->
 <section id="why" aria-labelledby="why-title">
-  <div class="container">
-    <header class="section-head">
-      <span class="section-label en-only">The Problem</span>
-      <span class="section-label es-only">El problema</span>
-      <h2 class="section-title" id="why-title">
-        <span class="en-only">Onsite improvisation costs you time and money</span>
-        <span class="es-only">La improvisación en sala te cuesta tiempo y dinero</span>
-      </h2>
-    </header>
+  <div class="container section-pad">
+    <div class="eyebrow"><span class="en-only">01 — The problem</span><span class="es-only">01 — El problema</span></div>
+    <h2 class="section-title" id="why-title" style="max-width:760px">
+      <span class="en-only">Onsite improvisation costs you time and money.</span>
+      <span class="es-only">La improvisación en sala te cuesta tiempo y dinero.</span>
+    </h2>
 
-    <div class="why-grid">
-      <!-- Problem -->
-      <article class="problem-card">
-        <h3>
-          <span aria-hidden="true">⚠️</span>
-          <span class="en-only">Without remote preprogramming</span>
-          <span class="es-only">Sin preprogramación remota</span>
-        </h3>
-        <ul class="check-list">
-          <li>
-            <span class="ico" aria-hidden="true">✗</span>
-            <span class="en-only"><strong>Extra rental days</strong> for the media server and technicians on-site</span>
-            <span class="es-only"><strong>Días extra de alquiler</strong> del servidor de medios y técnicos en sala</span>
-          </li>
-          <li>
-            <span class="ico" aria-hidden="true">✗</span>
-            <span class="en-only"><strong>Programming under pressure</strong> with the client watching</span>
-            <span class="es-only"><strong>Programar bajo presión</strong> con el cliente mirando</span>
-          </li>
-          <li>
-            <span class="ico" aria-hidden="true">✗</span>
-            <span class="en-only"><strong>Last-minute errors</strong> that delay the event and damage trust</span>
-            <span class="es-only"><strong>Errores de última hora</strong> que retrasan el evento y dañan la confianza</span>
-          </li>
-          <li>
-            <span class="ico" aria-hidden="true">✗</span>
-            <span class="en-only"><strong>No time to test</strong> multiscreen mapping and compositor chains</span>
-            <span class="es-only"><strong>Sin tiempo para testear</strong> mappings multi-pantalla y cadenas de composición</span>
-          </li>
+    <div class="why-grid reveal">
+      <div class="problem-card">
+        <div class="card-label"><span class="en-only">Without remote preprogramming</span><span class="es-only">Sin preprogramación remota</span></div>
+        <ul class="check-list en-only">
+          <li><span class="ico">✕</span><span><strong>Extra rental days</strong> for the media server and technicians on-site.</span></li>
+          <li><span class="ico">✕</span><span><strong>Programming under pressure</strong> with the client watching.</span></li>
+          <li><span class="ico">✕</span><span><strong>Last-minute errors</strong> that delay the event and damage trust.</span></li>
+          <li><span class="ico">✕</span><span><strong>No time to test</strong> multiscreen mapping and compositing chains.</span></li>
         </ul>
-      </article>
+        <ul class="check-list es-only">
+          <li><span class="ico">✕</span><span><strong>Días extra de alquiler</strong> del servidor de medios y de técnicos en sala.</span></li>
+          <li><span class="ico">✕</span><span><strong>Programar bajo presión</strong> con el cliente mirando.</span></li>
+          <li><span class="ico">✕</span><span><strong>Errores de última hora</strong> que retrasan el evento y dañan la confianza.</span></li>
+          <li><span class="ico">✕</span><span><strong>Sin tiempo para testear</strong> mappings multipantalla y cadenas de composición.</span></li>
+        </ul>
+      </div>
 
-      <!-- Solution -->
-      <article class="solution-card">
-        <h3>
-          <span aria-hidden="true">✅</span>
-          <span class="en-only">With MRMAVLab remote preprogramming</span>
-          <span class="es-only">Con la preprogramación remota de MRMAVLab</span>
-        </h3>
-        <ul class="check-list">
-          <li>
-            <span class="ico" aria-hidden="true">✓</span>
-            <span class="en-only"><strong>Show ready before load-in</strong> — plug in and focus on the final look</span>
-            <span class="es-only"><strong>Show listo antes del montaje</strong> — conecta y céntrate en el resultado final</span>
-          </li>
-          <li>
-            <span class="ico" aria-hidden="true">✓</span>
-            <span class="en-only"><strong>Reduced costs</strong> — fewer rental days, fewer technicians needed on-site</span>
-            <span class="es-only"><strong>Costes reducidos</strong> — menos días de alquiler, menos técnicos en sala</span>
-          </li>
-          <li>
-            <span class="ico" aria-hidden="true">✓</span>
-            <span class="en-only"><strong>Tested &amp; validated</strong> show structure before the production crew arrives</span>
-            <span class="es-only"><strong>Estructura del show testada</strong> antes de que llegue el equipo de producción</span>
-          </li>
-          <li>
-            <span class="ico" aria-hidden="true">✓</span>
-            <span class="en-only"><strong>Agile collaboration</strong> across time zones for global productions</span>
-            <span class="es-only"><strong>Colaboración ágil</strong> entre zonas horarias para producciones internacionales</span>
-          </li>
+      <div class="solution-card">
+        <div class="card-label"><span class="en-only">With MRMAVLab remote preprogramming</span><span class="es-only">Con la preprogramación remota de MRMAVLab</span></div>
+        <ul class="check-list en-only">
+          <li><span class="ico">✓</span><span><strong>Show ready before load-in</strong> — plug in and focus on the final look.</span></li>
+          <li><span class="ico">✓</span><span><strong>Reduced costs</strong> — fewer rental days, fewer technicians on-site.</span></li>
+          <li><span class="ico">✓</span><span><strong>Tested and validated</strong> show structure before the crew arrives.</span></li>
+          <li><span class="ico">✓</span><span><strong>Agile collaboration</strong> across time zones for global productions.</span></li>
         </ul>
-      </article>
+        <ul class="check-list es-only">
+          <li><span class="ico">✓</span><span><strong>Show listo antes del montaje</strong> — conecta y céntrate en el resultado final.</span></li>
+          <li><span class="ico">✓</span><span><strong>Costes reducidos</strong> — menos días de alquiler, menos técnicos en sala.</span></li>
+          <li><span class="ico">✓</span><span><strong>Estructura del show testada</strong> antes de que llegue el equipo de producción.</span></li>
+          <li><span class="ico">✓</span><span><strong>Colaboración ágil</strong> entre zonas horarias para producciones internacionales.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="benefits-grid reveal" id="benefits">
+      <div class="benefit-card">
+        <div class="benefit-num">01</div>
+        <h3 class="en-only">Real cost savings</h3>
+        <h3 class="es-only">Ahorro real de costes</h3>
+        <p class="en-only">Reduce or eliminate extra media server rental days and on-site technician hours. Savings that go straight back to the budget.</p>
+        <p class="es-only">Reduce o elimina días extra de alquiler del servidor y horas de técnicos en sala. Ahorro que vuelve directo al presupuesto.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-num">02</div>
+        <h3 class="en-only">Zero on-site stress</h3>
+        <h3 class="es-only">Cero estrés en sala</h3>
+        <p class="en-only">Your show arrives pre-tested. Venue day is fine-tuning, not first-time programming. Your team performs instead of troubleshooting.</p>
+        <p class="es-only">Tu show llega pretestado. El día en sala es para ajustar, no para programar desde cero. Tu equipo actúa, no resuelve incidencias.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-num">03</div>
+        <h3 class="en-only">Global flexibility</h3>
+        <h3 class="es-only">Flexibilidad global</h3>
+        <p class="en-only">Remote delivery means no travel costs. Work with a world-class AV specialist regardless of where your event takes place.</p>
+        <p class="es-only">La entrega remota elimina costes de desplazamiento. Trabaja con un especialista AV de primer nivel sea donde sea tu evento.</p>
+      </div>
     </div>
   </div>
 </section>
 
-
-<!-- ╔══════════════════════════════════════╗
-     ║  SERVICES                            ║
-     ╚══════════════════════════════════════╝ -->
+<!-- ═══════ SERVICES ═══════ -->
 <section id="services" aria-labelledby="services-title">
-  <div class="container">
-    <header class="section-head">
-      <span class="section-label en-only">What we do</span>
-      <span class="section-label es-only">Qué hacemos</span>
-      <h2 class="section-title" id="services-title">
-        <span class="en-only">Remote AV Programming Services</span>
-        <span class="es-only">Servicios de programación AV remota</span>
-      </h2>
-      <p class="section-desc en-only">Specialised services covering the full media server workflow for corporate events and live productions worldwide.</p>
-      <p class="section-desc es-only">Servicios especializados que cubren el flujo completo del servidor de medios para eventos corporativos y producciones en vivo en todo el mundo.</p>
-    </header>
-
-    <div class="services-grid">
-      <!-- Pixera -->
-      <article class="service-card">
-        <div class="service-icon" aria-hidden="true">🎬</div>
-        <h3>
-          <span class="en-only">Remote Pixera Programming</span>
-          <span class="es-only">Programación remota de Pixera</span>
-        </h3>
-        <p class="en-only">Full show structure in AV Stumpfl Pixera: compositing, UHD/4K workflows, layer management, and timeline cuing — built and tested before your load-in day.</p>
-        <p class="es-only">Estructura completa del show en AV Stumpfl Pixera: composición, flujos UHD/4K, gestión de capas y cuelgues en línea de tiempo — construido y testado antes del día de montaje.</p>
-        <div class="service-tags">
-          <span class="tag">Pixera</span>
-          <span class="tag">AV Stumpfl</span>
-          <span class="tag">UHD / 4K</span>
-          <span class="tag">Compositing</span>
-        </div>
-      </article>
-
-      <!-- WATCHOUT -->
-      <article class="service-card">
-        <div class="service-icon" aria-hidden="true">📡</div>
-        <h3>
-          <span class="en-only">Remote WATCHOUT 7 Programming</span>
-          <span class="es-only">Programación remota de WATCHOUT 7</span>
-        </h3>
-        <p class="en-only">Complete Dataton WATCHOUT 7 show setup: cue lists, timeline programming, multiscreen edge-blending, and network configuration — plug-and-play on the day.</p>
-        <p class="es-only">Configuración completa del show en Dataton WATCHOUT 7: listas de cues, programación de líneas de tiempo, mezcla de bordes multi-pantalla y configuración de red — listo el día del evento.</p>
-        <div class="service-tags">
-          <span class="tag">WATCHOUT 7</span>
-          <span class="tag">Dataton</span>
-          <span class="tag">Multiscreen</span>
-          <span class="tag">Edge Blending</span>
-        </div>
-      </article>
-
-      <!-- Resolume Arena -->
-      <article class="service-card">
-        <div class="service-icon" aria-hidden="true">🎚️</div>
-        <h3>
-          <span class="en-only">Remote Resolume Arena Programming</span>
-          <span class="es-only">Programación remota de Resolume Arena</span>
-        </h3>
-        <p class="en-only">Resolume Arena compositions built remotely: decks, clip triggering, advanced output mapping, and effects chains — ready to perform on show day.</p>
-        <p class="es-only">Composiciones de Resolume Arena construidas en remoto: decks, lanzamiento de clips, mapeo avanzado de salidas y cadenas de efectos — listas para el día del show.</p>
-        <div class="service-tags">
-          <span class="tag">Resolume Arena</span>
-          <span class="tag">Output Mapping</span>
-          <span class="tag">Clip Triggering</span>
-        </div>
-      </article>
-
-      <!-- Switchers -->
-      <article class="service-card">
-        <div class="service-icon" aria-hidden="true">🔀</div>
-        <h3>
-          <span class="en-only">Switcher Integration</span>
-          <span class="es-only">Integración de switchers</span>
-        </h3>
-        <p class="en-only">Full integration of Barco E2 and Analog Way Aquilon with your Pixera or WATCHOUT 7 workflow — presets, macros, and show control synchronisation pre-configured.</p>
-        <p class="es-only">Integración completa de Barco E2 y Analog Way Aquilon con tu flujo de Pixera o WATCHOUT 7 — presets, macros y sincronización de control de show preconfigurados.</p>
-        <div class="service-tags">
-          <span class="tag">Barco E2</span>
-          <span class="tag">Analog Way Aquilon</span>
-          <span class="tag">Show Control</span>
-        </div>
-      </article>
-
-      <!-- Bitfocus Companion -->
-      <article class="service-card">
-        <div class="service-icon" aria-hidden="true">🎛️</div>
-        <h3>
-          <span class="en-only">Bitfocus Companion Programming</span>
-          <span class="es-only">Programación de Bitfocus Companion</span>
-        </h3>
-        <p class="en-only">Custom Bitfocus Companion setups so one button can run the show. The show caller gets full, reliable control of cues, media server playback, and switcher presets — no technical knowledge required.</p>
-        <p class="es-only">Configuraciones a medida de Bitfocus Companion para que un solo botón pueda controlar el show. El regidor obtiene control total y fiable de las cues, la reproducción del servidor de medios y los presets del switcher — sin necesidad de conocimientos técnicos.</p>
-        <div class="service-tags">
-          <span class="tag">Bitfocus Companion</span>
-          <span class="tag">Stream Deck</span>
-          <span class="tag">Show Control</span>
-          <span class="tag">Cue Triggering</span>
-        </div>
-      </article>
-
-      <!-- Remote AV Support -->
-      <article class="service-card">
-        <div class="service-icon" aria-hidden="true">🌐</div>
-        <h3>
-          <span class="en-only">Remote AV Support</span>
-          <span class="es-only">Soporte AV remoto</span>
-        </h3>
-        <p class="en-only">Cross-timezone remote technical support during live events. Available for troubleshooting, last-minute changes, and show-day assistance from anywhere in the world.</p>
-        <p class="es-only">Soporte técnico remoto en distintas zonas horarias durante eventos en vivo. Disponible para resolución de incidencias, cambios de última hora y asistencia el día del show desde cualquier parte del mundo.</p>
-        <div class="service-tags">
-          <span class="tag">Live Support</span>
-          <span class="tag">Worldwide</span>
-          <span class="tag">All Timezones</span>
-        </div>
-      </article>
+  <div class="container section-pad">
+    <div class="services-head">
+      <div>
+        <div class="eyebrow"><span class="en-only">02 — What we do</span><span class="es-only">02 — Qué hacemos</span></div>
+        <h2 class="section-title" id="services-title">
+          <span class="en-only">Remote AV programming services</span>
+          <span class="es-only">Servicios de programación AV remota</span>
+        </h2>
+      </div>
+      <p class="section-desc">
+        <span class="en-only">The full media server workflow for corporate events and live productions worldwide.</span>
+        <span class="es-only">El flujo completo del servidor de medios para eventos corporativos y producciones en vivo en todo el mundo.</span>
+      </p>
     </div>
-  </div>
-</section>
 
-
-<!-- ╔══════════════════════════════════════╗
-     ║  BENEFITS                            ║
-     ╚══════════════════════════════════════╝ -->
-<section id="benefits" aria-labelledby="benefits-title">
-  <div class="container">
-    <header class="section-head">
-      <span class="section-label en-only">Why choose remote</span>
-      <span class="section-label es-only">Por qué elegir remoto</span>
-      <h2 class="section-title" id="benefits-title">
-        <span class="en-only">The clear advantages</span>
-        <span class="es-only">Las ventajas claras</span>
-      </h2>
-    </header>
-
-    <div class="benefits-grid">
-      <div class="benefit-card">
-        <div class="benefit-num">1</div>
-        <div>
-          <h3 class="en-only">Real Cost Savings</h3>
-          <h3 class="es-only">Ahorro real de costes</h3>
-          <p class="en-only">Reduce or eliminate extra media server rental days. Fewer on-site technician hours. Direct savings that go straight to your budget.</p>
-          <p class="es-only">Reduce o elimina días extra de alquiler del servidor de medios. Menos horas de técnicos en sala. Ahorros directos que repercuten en tu presupuesto.</p>
-        </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-num">S/01</div>
+        <h3 class="en-only">Remote Pixera programming</h3>
+        <h3 class="es-only">Programación remota de Pixera</h3>
+        <p class="en-only">Full show structure in AV Stumpfl Pixera: compositing, UHD/4K workflows, layer management and timeline cuing — built and tested before load-in day.</p>
+        <p class="es-only">Estructura completa del show en AV Stumpfl Pixera: composición, flujos UHD/4K, gestión de capas y cues en línea de tiempo — construido y testado antes del montaje.</p>
+        <div class="service-tags"><span class="tag">Pixera</span><span class="tag">AV Stumpfl</span><span class="tag">UHD / 4K</span></div>
       </div>
-      <div class="benefit-card">
-        <div class="benefit-num">2</div>
-        <div>
-          <h3 class="en-only">Zero On-site Stress</h3>
-          <h3 class="es-only">Cero estrés en sala</h3>
-          <p class="en-only">Your show arrives pre-tested. The venue day is about fine-tuning, not first-time programming. Your team performs, not troubleshoots.</p>
-          <p class="es-only">Tu show llega pretestado. El día en sala es para ajustar, no para programar desde cero. Tu equipo actúa, no soluciona problemas.</p>
-        </div>
+      <div class="service-card">
+        <div class="service-num">S/02</div>
+        <h3 class="en-only">Remote WATCHOUT 7 programming</h3>
+        <h3 class="es-only">Programación remota de WATCHOUT 7</h3>
+        <p class="en-only">Complete Dataton WATCHOUT 7 setup: cue lists, timeline programming, multiscreen edge blending and network configuration — plug-and-play on the day.</p>
+        <p class="es-only">Configuración completa en Dataton WATCHOUT 7: listas de cues, líneas de tiempo, edge blending multipantalla y configuración de red — listo el día del evento.</p>
+        <div class="service-tags"><span class="tag">WATCHOUT 7</span><span class="tag">Dataton</span><span class="tag">Edge blending</span></div>
       </div>
-      <div class="benefit-card">
-        <div class="benefit-num">3</div>
-        <div>
-          <h3 class="en-only">Global Flexibility</h3>
-          <h3 class="es-only">Flexibilidad global</h3>
-          <p class="en-only">Remote delivery means no travel costs. Work with a world-class AV specialist regardless of where your event takes place.</p>
-          <p class="es-only">La entrega en remoto elimina los costes de desplazamiento. Trabaja con un especialista AV de primer nivel sin importar dónde sea tu evento.</p>
-        </div>
+      <div class="service-card">
+        <div class="service-num">S/03</div>
+        <h3 class="en-only">Remote Resolume Arena programming</h3>
+        <h3 class="es-only">Programación remota de Resolume Arena</h3>
+        <p class="en-only">Arena compositions built remotely: decks, clip triggering, advanced output mapping and effect chains — ready to perform on show day.</p>
+        <p class="es-only">Composiciones de Arena construidas en remoto: decks, lanzamiento de clips, mapeo avanzado de salidas y cadenas de efectos — listas para el día del show.</p>
+        <div class="service-tags"><span class="tag">Resolume Arena</span><span class="tag">Output mapping</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">S/04</div>
+        <h3 class="en-only">Switcher integration</h3>
+        <h3 class="es-only">Integración de switchers</h3>
+        <p class="en-only">Barco E2 and Analog Way Aquilon fully integrated with your Pixera or WATCHOUT 7 workflow — presets, macros and show control synchronisation pre-configured.</p>
+        <p class="es-only">Barco E2 y Analog Way Aquilon integrados con tu flujo de Pixera o WATCHOUT 7 — presets, macros y sincronización de show control preconfigurados.</p>
+        <div class="service-tags"><span class="tag">Barco E2</span><span class="tag">Aquilon</span><span class="tag">Show control</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">S/05</div>
+        <h3 class="en-only">Bitfocus Companion programming</h3>
+        <h3 class="es-only">Programación de Bitfocus Companion</h3>
+        <p class="en-only">Custom Companion setups so one button runs the show. The show caller gets reliable control of cues, playback and switcher presets — no technical knowledge required.</p>
+        <p class="es-only">Configuraciones a medida para que un solo botón controle el show. El regidor tiene control fiable de cues, reproducción y presets del switcher — sin conocimientos técnicos.</p>
+        <div class="service-tags"><span class="tag">Companion</span><span class="tag">Stream Deck</span><span class="tag">Cue triggering</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">S/06</div>
+        <h3 class="en-only">Remote AV support</h3>
+        <h3 class="es-only">Soporte AV remoto</h3>
+        <p class="en-only">Cross-timezone technical support during live events: troubleshooting, last-minute changes and show-day assistance from anywhere in the world.</p>
+        <p class="es-only">Soporte técnico en cualquier zona horaria durante eventos en vivo: incidencias, cambios de última hora y asistencia el día del show desde cualquier parte del mundo.</p>
+        <div class="service-tags"><span class="tag">Live support</span><span class="tag">All timezones</span></div>
       </div>
     </div>
   </div>
 </section>
 
-
-<!-- ╔══════════════════════════════════════╗
-     ║  EXPERIENCE / ABOUT                  ║
-     ╚══════════════════════════════════════╝ -->
+<!-- ═══════ EXPERIENCE / ABOUT ═══════ -->
 <section id="experience" aria-labelledby="exp-title">
   <div class="container">
+    <div class="stats-band reveal">
+      <div class="stat-box"><div class="num">20+</div><div class="lbl"><span class="en-only">Years in AV</span><span class="es-only">Años en AV</span></div></div>
+      <div class="stat-box"><div class="num">2005</div><div class="lbl"><span class="en-only">Founding year</span><span class="es-only">Año de inicio</span></div></div>
+      <div class="stat-box"><div class="num">6</div><div class="lbl"><span class="en-only">Core platforms</span><span class="es-only">Plataformas clave</span></div></div>
+      <div class="stat-box"><div class="num">∞</div><div class="lbl"><span class="en-only">Time zones covered</span><span class="es-only">Zonas horarias</span></div></div>
+    </div>
+
     <div class="exp-inner">
-
-      <div class="exp-stats" aria-label="Key statistics">
-        <div class="stat-box">
-          <div class="num">20+</div>
-          <div class="lbl en-only">Years in AV</div>
-          <div class="lbl es-only">Años en AV</div>
-        </div>
-        <div class="stat-box">
-          <div class="num">2005</div>
-          <div class="lbl en-only">Founding year</div>
-          <div class="lbl es-only">Año de inicio</div>
-        </div>
-        <div class="stat-box">
-          <div class="num">6</div>
-          <div class="lbl en-only">Core platforms</div>
-          <div class="lbl es-only">Plataformas clave</div>
-        </div>
-        <div class="stat-box">
-          <div class="num">∞</div>
-          <div class="lbl en-only">Time zones covered</div>
-          <div class="lbl es-only">Zonas horarias</div>
-        </div>
+      <div data-drift>
+        <div class="eyebrow"><span class="en-only">03 — About MRMAVLab</span><span class="es-only">03 — Sobre MRMAVLab</span></div>
+        <h2 class="section-title" id="exp-title">
+          <span class="en-only">20+ years of international AV experience</span>
+          <span class="es-only">Más de 20 años de experiencia AV internacional</span>
+        </h2>
       </div>
-
       <div class="exp-text">
-        <header>
-          <span class="section-label en-only">About MRMAVLab</span>
-          <span class="section-label es-only">Sobre MRMAVLab</span>
-          <h2 class="section-title" id="exp-title">
-            <span class="en-only">20+ years of international AV experience</span>
-            <span class="es-only">Más de 20 años de experiencia AV internacional</span>
-          </h2>
-        </header>
-        <p class="en-only">MRMAVLab has specialised in audiovisual production and media server programming since 2005. With a background in corporate events and international productions, we understand what it means to deliver a show that works — every time, in every time zone.</p>
-        <p class="es-only">MRMAVLab se ha especializado en producción audiovisual y programación de servidores de medios desde 2005. Con experiencia en eventos corporativos y producciones internacionales, entendemos lo que significa entregar un show que funciona — siempre, en cualquier zona horaria.</p>
-        <p class="en-only">Our remote workflow means your production gets the same quality as an on-site specialist — without the added costs of travel, accommodation, or extended rental days.</p>
-        <p class="es-only">Nuestro flujo de trabajo remoto significa que tu producción obtiene la misma calidad que un especialista presencial — sin los costes añadidos de desplazamiento, alojamiento o días de alquiler extendidos.</p>
-        <div class="tech-pills" aria-label="Technologies">
-          <span class="tech-pill">Pixera</span>
-          <span class="tech-pill">WATCHOUT 7</span>
-          <span class="tech-pill">Resolume Arena</span>
-          <span class="tech-pill">Barco E2</span>
-          <span class="tech-pill">Analog Way Aquilon</span>
-          <span class="tech-pill">Bitfocus Companion</span>
-          <span class="tech-pill">UHD / 4K</span>
-          <span class="tech-pill">Multi-screen</span>
-          <span class="tech-pill">Show Control</span>
+        <p class="en-only">MRMAVLab has specialised in audiovisual production and media server programming since 2005. With a background in corporate events and international productions, we know what it means to deliver a show that works — every time, in every time zone.</p>
+        <p class="es-only">MRMAVLab se ha especializado en producción audiovisual y programación de servidores de medios desde 2005. Con experiencia en eventos corporativos y producciones internacionales, sabemos lo que significa entregar un show que funciona — siempre, en cualquier zona horaria.</p>
+        <p class="en-only">Our remote workflow gives your production the same quality as an on-site specialist — without the added cost of travel, accommodation or extended rental days.</p>
+        <p class="es-only">Nuestro flujo remoto da a tu producción la misma calidad que un especialista presencial — sin los costes añadidos de desplazamiento, alojamiento o días de alquiler extra.</p>
+        <div class="tech-pills">
+          <span class="tech-pill">Pixera</span><span class="tech-pill">WATCHOUT 7</span><span class="tech-pill">Resolume</span>
+          <span class="tech-pill">Barco E2</span><span class="tech-pill">Aquilon</span><span class="tech-pill">Companion</span>
+          <span class="tech-pill">UHD / 4K</span><span class="tech-pill">Multiscreen</span><span class="tech-pill">Show control</span>
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
-
-<!-- ╔══════════════════════════════════════╗
-     ║  FAQ — AEO / AI SEO                  ║
-     ╚══════════════════════════════════════╝ -->
+<!-- ═══════ FAQ — AEO / AI SEO ═══════ -->
 <section id="faq" aria-labelledby="faq-title">
-  <div class="container">
-    <header class="section-head">
-      <span class="section-label">FAQ</span>
-      <h2 class="section-title" id="faq-title">
-        <span class="en-only">Frequently Asked Questions</span>
-        <span class="es-only">Preguntas frecuentes</span>
-      </h2>
-    </header>
+  <div class="container section-pad">
+    <div class="faq-inner">
+      <div data-drift>
+        <div class="eyebrow">04 — FAQ</div>
+        <h2 class="section-title" id="faq-title">
+          <span class="en-only">Frequently asked questions</span>
+          <span class="es-only">Preguntas frecuentes</span>
+        </h2>
+      </div>
 
-    <!-- English FAQ -->
-    <div class="faq-list en-only">
-      <details class="faq-item">
-        <summary>What is remote media server programming?</summary>
-        <div class="faq-answer">
-          Remote media server programming means the show's content, timelines, compositing and cue structure are built and tested before the physical load-in, using remote access to the production's media server. The venue day is used exclusively for final adjustments and fine-tuning — not from-scratch programming.
+      <div>
+        <!-- EN -->
+        <div class="faq-list en-only">
+          <details class="faq-item" open>
+            <summary>What is remote media server programming?</summary>
+            <p class="faq-answer">The show's content, timelines, compositing and cue structure are built and tested before the physical load-in, using remote access to the production's media server. Venue day is used exclusively for final adjustments — not from-scratch programming.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which media servers do you specialise in?</summary>
+            <p class="faq-answer">Pixera (AV Stumpfl) and WATCHOUT 7 (Dataton), plus Resolume Arena. Full switcher integration with Barco E2 and Analog Way Aquilon is part of the workflow.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does remote preprogramming reduce event costs?</summary>
+            <p class="faq-answer">Completing the bulk of programming before load-in avoids extra media server rental days and removes travel, per diem and accommodation costs for the preparation phase. The show arrives plug-and-play, so rushed on-venue setup errors are avoided too.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can Pixera or WATCHOUT 7 be integrated with Barco E2 or Aquilon?</summary>
+            <p class="faq-answer">Yes — including presets, macros and show control synchronisation. Bitfocus Companion ties it together: one button can trigger the media server cue and the switcher preset at once, giving the show caller full control, pre-configured before load-in.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you work across time zones for international events?</summary>
+            <p class="faq-answer">Yes. Remote AV programming and support is provided across all time zones. With over 20 years of international event experience, remote collaboration with production teams worldwide is a core part of the service.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens on show day if there are last-minute changes?</summary>
+            <p class="faq-answer">Remote show-day support works when the venue provides a stable internet connection and access to the production network. Live changes during the show itself are not realistic — which is exactly why thorough remote preprogramming and validation beforehand matter so much.</p>
+          </details>
         </div>
-      </details>
-      <details class="faq-item">
-        <summary>What media servers does MRMAVLab specialise in?</summary>
-        <div class="faq-answer">
-          MRMAVLab specialises in <strong>Pixera</strong> (by AV Stumpfl) and <strong>WATCHOUT 7</strong> (by Dataton). Full switcher integration with <strong>Barco E2</strong> and <strong>Analog Way Aquilon</strong> is also provided as part of the workflow.
+        <!-- ES -->
+        <div class="faq-list es-only">
+          <details class="faq-item" open>
+            <summary>¿Qué es la programación remota de servidores de medios?</summary>
+            <p class="faq-answer">El contenido del show, las líneas de tiempo, la composición y la estructura de cues se construyen y prueban antes del montaje físico, con acceso remoto al servidor de medios. El día en sala se usa solo para ajustes finales, no para programar desde cero.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿En qué servidores de medios te especializas?</summary>
+            <p class="faq-answer">Pixera (AV Stumpfl) y WATCHOUT 7 (Dataton), además de Resolume Arena. La integración completa de switchers Barco E2 y Analog Way Aquilon forma parte del flujo de trabajo.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo reduce la preprogramación remota los costes del evento?</summary>
+            <p class="faq-answer">Completar la mayor parte de la programación antes del montaje evita días extra de alquiler del servidor y elimina viajes, dietas y alojamiento en la fase de preparación. El show llega plug-and-play, evitando además errores por configuraciones apresuradas en sala.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Se puede integrar Pixera o WATCHOUT 7 con Barco E2 o Aquilon?</summary>
+            <p class="faq-answer">Sí — incluyendo presets, macros y sincronización del show control. Bitfocus Companion lo une todo: un solo botón dispara la cue del servidor y el preset del switcher a la vez, dando al regidor control total, preconfigurado antes del montaje.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Trabajas en distintas zonas horarias para eventos internacionales?</summary>
+            <p class="faq-answer">Sí. Se ofrece programación y soporte AV remoto en todas las zonas horarias. Con más de 20 años de experiencia internacional, la colaboración remota con equipos de producción de todo el mundo es parte central del servicio.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué pasa el día del show si hay cambios de última hora?</summary>
+            <p class="faq-answer">El soporte remoto el día del show funciona si el venue ofrece conexión estable y acceso a la red de producción. Hacer cambios en pleno directo no es realista — y por eso importa tanto una preprogramación y validación remota exhaustiva previa.</p>
+          </details>
         </div>
-      </details>
-      <details class="faq-item">
-        <summary>How does remote preprogramming reduce live event costs?</summary>
-        <div class="faq-answer">
-          By completing the bulk of programming remotely before load-in, you avoid extra media server rental days and eliminate the travel, per diem, and accommodation costs of bringing a programmer on-site for the preparation phase. The show arrives as plug-and-play, so rushed, on-venue setup errors are avoided too.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Can Pixera and WATCHOUT 7 be integrated with Barco E2 or Analog Way Aquilon?</summary>
-        <div class="faq-answer">
-          Yes. MRMAVLab provides complete integration between Pixera or WATCHOUT 7 and Barco E2 or Analog Way Aquilon, including presets, macros, and show control synchronisation. On top of that, <strong>Bitfocus Companion</strong> programming ties everything together: a single button can trigger the media server cue and the switcher preset at once, giving the show caller full control of the show — all pre-configured before your load-in.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>Does MRMAVLab work across time zones for international events?</summary>
-        <div class="faq-answer">
-          Yes. MRMAVLab provides remote AV programming and support across all time zones. With over 20 years of international event experience, remote collaboration with production teams worldwide is a core part of the service.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>What happens on the show day if there are last-minute changes?</summary>
-        <div class="faq-answer">
-          Remote show-day support is possible when the venue provides the right conditions: a stable internet connection and access to the production network (open IT ports, remote access to the media server). When those are in place, MRMAVLab can connect to assist your on-site team with adjustments between rehearsals or sessions. Live changes during the show itself are not realistic — which is exactly why thorough remote preprogramming and validation beforehand matter so much.
-        </div>
-      </details>
+      </div>
     </div>
-
-    <!-- Spanish FAQ -->
-    <div class="faq-list es-only">
-      <details class="faq-item">
-        <summary>¿Qué es la programación remota de servidores de medios?</summary>
-        <div class="faq-answer">
-          La programación remota de servidores de medios significa que el contenido del show, las líneas de tiempo, la composición y la estructura de cues se construyen y prueban antes del montaje físico, usando acceso remoto al servidor de medios. El día en sala se usa solo para ajustes finales, no para programar desde cero.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>¿En qué servidores de medios se especializa MRMAVLab?</summary>
-        <div class="faq-answer">
-          MRMAVLab se especializa en <strong>Pixera</strong> (de AV Stumpfl) y <strong>WATCHOUT 7</strong> (de Dataton). También se proporciona integración completa de switchers <strong>Barco E2</strong> y <strong>Analog Way Aquilon</strong> como parte del flujo de trabajo.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>¿Cómo reduce la preprogramación remota los costes del evento?</summary>
-        <div class="faq-answer">
-          Al completar la mayor parte de la programación en remoto antes del montaje, se evitan días extra de alquiler del servidor y se eliminan los costes de viajes, dietas y alojamiento de desplazar a un programador durante la fase de preparación. El show llega plug-and-play, evitando además errores por configuraciones apresuradas en el venue.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>¿Se puede integrar Pixera o WATCHOUT 7 con Barco E2 o Analog Way Aquilon?</summary>
-        <div class="faq-answer">
-          Sí. MRMAVLab proporciona integración completa entre Pixera o WATCHOUT 7 y Barco E2 o Analog Way Aquilon, incluyendo presets, macros y sincronización del control del show. Además, la programación de <strong>Bitfocus Companion</strong> lo une todo: un solo botón puede disparar la cue del servidor de medios y el preset del switcher a la vez, dando al regidor control total del show — todo preconfigurado antes del montaje.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>¿Trabaja MRMAVLab para eventos internacionales en distintas zonas horarias?</summary>
-        <div class="faq-answer">
-          Sí. MRMAVLab ofrece programación y soporte AV remoto en todas las zonas horarias. Con más de 20 años de experiencia en eventos internacionales, la colaboración remota con equipos de producción de todo el mundo es parte central del servicio.
-        </div>
-      </details>
-      <details class="faq-item">
-        <summary>¿Qué pasa el día del show si hay cambios de última hora?</summary>
-        <div class="faq-answer">
-          El soporte remoto el día del show es posible cuando el venue ofrece las condiciones adecuadas: conexión a internet estable y acceso a la red de producción (puertos IT abiertos, acceso remoto al servidor de medios). Con esas condiciones, MRMAVLab puede conectarse para asistir a tu equipo en sala con ajustes entre ensayos o sesiones. Hacer cambios en pleno directo no es realista — y precisamente por eso es tan importante una preprogramación y validación remota exhaustiva previa.
-        </div>
-      </details>
-    </div>
-
   </div>
 </section>
 
-
-<!-- ╔══════════════════════════════════════╗
-     ║  CONTACT                             ║
-     ╚══════════════════════════════════════╝ -->
-<section id="contact" aria-labelledby="contact-title">
-  <div class="container">
+<!-- ═══════ CONTACT ═══════ -->
+<section id="contact" aria-labelledby="contact-title" style="border-bottom:none">
+  <div class="container section-pad">
     <div class="contact-inner">
 
-      <div class="contact-info">
-        <span class="section-label en-only">Get in touch</span>
-        <span class="section-label es-only">Ponte en contacto</span>
-        <h2 class="section-title" id="contact-title">
+      <div class="contact-info" data-drift>
+        <div class="eyebrow"><span class="en-only">05 — Get in touch</span><span class="es-only">05 — Contacto</span></div>
+        <h2 class="section-title" id="contact-title" style="margin-bottom:24px">
           <span class="en-only">Ready to preprogramme your show?</span>
           <span class="es-only">¿Listo para preprogramar tu show?</span>
         </h2>
-        <p class="en-only">Tell us about your production — media server platform, event dates, and any switcher requirements — and we'll come back to you quickly with a tailored proposal.</p>
-        <p class="es-only">Cuéntanos sobre tu producción — plataforma del servidor de medios, fechas del evento y cualquier requerimiento de switcher — y te respondemos rápidamente con una propuesta personalizada.</p>
-        <p class="en-only">We work globally. No matter where your event is, remote collaboration means we can start immediately.</p>
-        <p class="es-only">Trabajamos a nivel global. No importa dónde sea tu evento, la colaboración remota significa que podemos empezar de inmediato.</p>
+        <p class="en-only">Tell us about your production — media server platform, event dates and any switcher requirements — and we'll come back quickly with a tailored proposal.</p>
+        <p class="es-only">Cuéntanos sobre tu producción — plataforma del servidor, fechas del evento y requisitos de switcher — y te respondemos rápido con una propuesta a medida.</p>
 
         <div class="contact-detail">
-          <span class="ico" aria-hidden="true">✉️</span>
-          <div>
-            <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:.2rem;" class="en-only">Email us directly</div>
-            <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:.2rem;" class="es-only">Escríbenos directamente</div>
-            <a href="mailto:contact@mrmavlab.com" aria-label="Send email to contact@mrmavlab.com">contact@mrmavlab.com</a>
-          </div>
+          <div class="lbl">EMAIL</div>
+          <a href="mailto:contact@mrmavlab.com" aria-label="Send email to contact@mrmavlab.com">contact@mrmavlab.com</a>
+        </div>
+        <div class="contact-global">
+          <span class="en-only">Working globally · All time zones</span>
+          <span class="es-only">Trabajamos globalmente · Todas las zonas horarias</span>
         </div>
       </div>
 
       <div class="contact-form">
-        <h3 class="en-only">Send us a message</h3>
-        <h3 class="es-only">Envíanos un mensaje</h3>
+        <h3 class="en-only">New project brief</h3>
+        <h3 class="es-only">Brief de nuevo proyecto</h3>
 
         <form id="contactForm" onsubmit="return sendContactForm(event)" aria-label="Contact form">
           <div class="form-row">
@@ -2025,10 +1327,6 @@
 </section>
 </main>
 
-
-<!-- ╔══════════════════════════════════════╗
-     ║  FOOTER                              ║
-     ╚══════════════════════════════════════╝ -->
 <footer>
   <div class="footer-inner">
     <div class="footer-top">
@@ -2090,7 +1388,6 @@
     </div>
   </div>
 </footer>
-
 
 <!-- ╔══════════════════════════════════════╗
      ║  COOKIE BANNER                       ║
@@ -2229,9 +1526,7 @@
 </div>
 
 
-<!-- ╔══════════════════════════════════════╗
-     ║  JAVASCRIPT                          ║
-     ╚══════════════════════════════════════╝ -->
+
 <script>
   /* ── Year ── */
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -2343,7 +1638,7 @@
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
     document.getElementById('navbar').style.background =
-      y > 20 ? 'rgba(11,11,13,.97)' : 'rgba(11,11,13,.85)';
+      y > 20 ? 'rgba(9,10,12,.97)' : 'rgba(9,10,12,.82)';
 
     // Parallax: layers move at different speeds while hero is in view
     if (y < window.innerHeight * 1.2) {
@@ -2354,17 +1649,43 @@
       heroVisual.style.transform = `translateY(${y * 0.1}px)`;
     }
   }, { passive: true });
+</script>
 
-  /* ── Smooth scroll for all internal links ── */
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href').split('#')[1] ? '#' + a.getAttribute('href').split('#')[1] : null);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
+<script>
+  /* ── Scroll reveals (IntersectionObserver) ── */
+  (function initReveals() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  })();
+
+  /* ── Counter-drift parallax on short header columns ── */
+  (function initDrift() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const els = document.querySelectorAll('[data-drift]');
+    if (!els.length) return;
+    let ticking = false;
+    function update() {
+      const vh = window.innerHeight;
+      els.forEach(el => {
+        const r = el.parentElement.getBoundingClientRect();
+        const progress = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+        el.style.transform = 'translateY(' + (progress * 70).toFixed(1) + 'px)';
+      });
+      ticking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  })();
 </script>
 
 </body>
